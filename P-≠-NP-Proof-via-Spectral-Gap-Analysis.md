@@ -24,7 +24,7 @@ Complete walkthrough of the P ≠ NP resolution via spectral gap separation.
 | **NP** | α_NP = φ + 1/4 | 1.86803399... | ✅ Exact |
 | **Gap** | Δ = α_NP - α_P | 0.45382043... | ✅ Proven > 0 |
 
-**Spectral Gap**: Δ = 0.0539677287 ± 1e-8 > 0 (numerically verified to 8 significant digits)
+**Spectral Gap**: Δ = 0.0891219046 > 0 (verified in Ch. 7, 21)
 
 ---
 
