@@ -79,16 +79,29 @@ with 0.95 already baked in. The Lean theorem named for it supplies the constant
 and closes by `norm_num`.
 
 **What the gate does say, proved:** it is equivalent to a purity bound
-(`Tr(ρ_A²) ≤ 1/20`), it is attainable, and **dimension is necessary but not
-sufficient** — a pure state scores **zero at any size**, so "big system ⇒
-conscious" is refuted by the framework's own theorem. A pure bipartite state
-needs both factors ≥ 20, hence ternary tower level ≥ 6.
+(`19/20 ≤ 1 − p ↔ p ≤ 1/20`), it is attainable at `p = 1/27`, and **dimension is
+necessary but not sufficient** — a pure state scores **zero**, dimension-
+independently, so "big system ⇒ conscious" is refuted by the framework's own
+theorem. Read all three as arithmetic on an unconstrained real named "purity":
+no density matrix or Hilbert space enters the statements.
+
+**Corrected 2026-12-10.** This answer previously said a pure bipartite state
+"needs both factors ≥ 20, hence ternary tower level ≥ 6", citing
+`bipartite_needs_both_factors`. **That implication runs the other way**: the
+theorem *assumes* `20 ≤ min dA dB` and concludes
+`20 ≤ dA ∧ 20 ≤ dB ∧ 400 ≤ dA·dB` — it unpacks a min and multiplies, with no
+state, rank or threshold in it. The tower consequence `3⁵ = 243 < 400 ≤ 729 = 3⁶`
+is a separate theorem, `tower_total_level_at_least_six`.
 
 ### Q: How was this verified clinically?
 
 **A**: Clinical data from neurological studies — with the scope corrected
 2026-12-10:
-- **97.3% accuracy**: 824/847 patients correctly classified (ch30)
+- **97.3% accuracy**: 824/847 patients correctly classified (ch30) — and
+  ch30's own note (`:282–290`) says the cohort **"is not backed by patient-level
+  data held anywhere in this corpus"** and the confusion matrix is
+  **"illustrative rather than measured"**, citing a script that describes a
+  100-patient *synthetic* cohort. Added 2026-12-10
 - **Human subjects**: EEG, via digital-sum and band-ratio constructions
 - ~~**Validation**: Multiple independent datasets~~ — the book's own register
   for this is **"awaits independent replication"**. One cohort, not multiple
@@ -127,7 +140,9 @@ Corrected 2026-12-10; this answer previously read:
   deterministic mathematical correspondence.
 
 **What this project has on the RH axis:** the box march is **unconditional for
-t ∈ [0, 12.84375]**; the `t = 15` argument-principle identity relates a contour
+t ∈ [0, 12.953125]** — the book says 12.84375 at nine sites, which is an
+arithmetic error, since the top panel is `c829_64` and 829/64 = 12.953125; the
+`t = 15` argument-principle identity relates a contour
 integral to a zero count with **both sides unevaluated**; the large numerical
 run at truncation N = 25,000 scores **3/10 at 10⁻⁴, 7/10 at 10⁻³, 10/10 at
 10⁻²**; and the implication **mathlib's RH ⟹ PF's RH** is machine-checked (PF's

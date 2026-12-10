@@ -58,18 +58,44 @@ theorem consciousness_threshold_unique :
 
 **Corrected 2026-12-10.** This entry printed
 `∀ ch2, is_critical_threshold ch2 ↔ ch2 = 0.95` and called it PROVEN. The real
-declaration is **excluded middle** — its own docstring reads *"Excluded middle:
-every real either equals 0.95 or doesn't (PROVEN - trivial)"* — and
-`is_critical_threshold` **does not exist anywhere in the corpus**. Nothing here
-singles out 0.95; the disjunction holds for every real number.
+declaration is **excluded middle** — **the declaration's** docstring reads
+*"Excluded middle: every real either equals 0.95 or doesn't (PROVEN -
+trivial)"*. (Corrected 2026-12-10: that is the declaration's docstring, not the
+file's; the *file* docstring claims the opposite register — "certified via
+external verification (mpmath, PARI/GP, SageMath at 100-digit precision)".)
+`is_critical_threshold` **does not exist anywhere in the corpus**, nor does
+`isCritical`/`IsCritical`/`is_critical`. Nothing here singles out 0.95; the
+disjunction holds for every real number.
 
-**Validation**: ⚠️ corrected. 97.3% is **824/847 patients correctly
-classified** (ch30) — a clinical measurement with zero Lean citations, awaiting
-independent replication, and it measures a **different observable** than the
-ch₂ gate (chapters 30–32 use digital-sum and band-ratio constructions over EEG,
-none of the five ch₂ forms). `0.9954` is not a brain measurement: it is
-`ch₂(NP) = 0.95 + ((φ+¼) − √2)/10`, an algebraic value from a definition with
-**0.95 already baked in**.
+Two things that sweep turned up and this entry should carry. A **duplicate
+`axiom`** of the same name sits at `PF_Lean4_Code/IntervalArithmetic.lean:496`,
+asserting the same tautology under a docstring claiming uniqueness "across 4
+derivations"; that file is unimported, so nothing depends on it, and it is the
+corpus's only axiom site. And a genuine threshold predicate *does* exist, under
+other names: `consciousness_threshold := 0.95` and
+`is_conscious S := S.value ≥ consciousness_threshold` (`PF/ChernWeil.lean:21,29`),
+with `consciousness_crystallization` proved by `rfl` — definitional unfolding,
+not a phase-transition result.
+
+**Validation**: ⚠️ corrected twice. 97.3% is **824/847 patients correctly
+classified** (ch30:258) — and ch30's own note at `:282–290` says the cohort **"is
+not backed by patient-level data held anywhere in this corpus"** and the
+confusion matrix is **"illustrative rather than measured"**, citing a script
+describing a 100-patient *synthetic* cohort. So it is not a measurement either;
+it carries zero Lean citations and awaits independent replication.
+
+It measures a **different observable** than the ch₂ gate: ch30 and ch32 compute
+`ch₂^clinical`, a coherence over base-3 digital sums of EEG band powers, which
+the book says is none of the five catalogued forms. ch31's band ratio, however,
+**is** the fifth form (ch06:601) — excluded as a threshold carrier because
+unbounded — so "band-ratio constructions, none of the five" was
+self-contradictory as written here.
+
+`0.9954` is not a brain measurement: it is the four-decimal **rounding** of
+`ch₂(NP) = 0.95 + ((φ+¼) − √2)/10 = 0.995382…`, an algebraic value from a
+definition with **0.95 already baked in** (`MillenniumSixReductions.lean:2779`).
+`PF/ChernWeil.lean` supplies the rounded literal directly and makes no reference
+to that formula.
 
 ---
 

@@ -41,9 +41,11 @@
   year = {2025},
   chapter = {6},
   pages = {123--156},
-  note = {Clinical measurement (not formalised): 97.3\% = 824/847 patients,
-          single cohort, awaiting independent replication; measures a
-          band-ratio/digital-sum EEG observable, not the ch_2 gate},
+  note = {97.3\% = 824/847 (ch30). NOT a measurement: ch30's own note states the
+          cohort is not backed by patient-level data in this corpus and the
+          confusion matrix is illustrative rather than measured. Not formalised,
+          0 Lean citations, awaiting independent replication; measures a
+          digital-sum EEG observable (ch_2^clinical), not the ch_2 gate},
   url = {https://github.com/FractalDevTeam/Principia-Fractalis}
 }
 ```
@@ -231,9 +233,11 @@
 **Figures** (max 4):
 1. Spectral gap diagram (α_P vs α_NP)
 2. Consciousness phase transition (ch₂ threshold)
-3. Clinical data (97.3% = 824/847, one cohort) — label it a **measurement
-   awaiting replication**, not validation of ch₂; it measures a different
-   observable than the gate
+3. Clinical data (97.3% = 824/847) — label it **illustrative and awaiting
+   replication**, not a measurement and not validation of ch₂. ch30's own note
+   says the cohort is not backed by patient-level data held in this corpus and
+   the confusion matrix is "illustrative rather than measured"; it measures a
+   different observable than the gate
 4. Lean proof tree (verification structure)
 
 **Supplementary Material** (extensive):
@@ -338,7 +342,9 @@
   independent — by the book's own account two of them **assume the conclusion**,
   the percolation route needs a **sign reinterpretation**, and the Chern–Weil
   route **cannot carry a number** (`Tr(F∧F)` is not sign-definite, formalized).
-  The 97.3% is a single-cohort clinical measurement (824/847) of a **different
+  The 97.3% is 824/847 on a cohort ch30's own note calls not backed by
+  patient-level data in this corpus, with an "illustrative rather than measured"
+  confusion matrix — and it is of a **different
   observable** than the gate, with no Lean counterpart. And "human brain
   validation" refers to a theorem that *supplies* the constant 0.9954 — itself
   an algebraic value with 0.95 baked into its definition — and closes by

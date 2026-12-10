@@ -42,12 +42,18 @@ it assumes both directions rather than proving either. Chapter 20's scope line:
 *"No Lean theorem in this corpus matches the Clay RH statement."*
 
 **What this page's construction does carry**, measured: the box march is
-**unconditional for t ∈ [0, 12.84375]** and stuck beyond; the `t = 15`
+**unconditional for t ∈ [0, 12.953125]** and stuck beyond; the `t = 15`
 argument-principle identity
 (`xi_T15_zero_count_identity_unconditional`) relates a contour integral to a
 zero count with **both sides unevaluated** — not a zero count, not finite-height
 RH; and the `α = 3/2` anchor is **asserted / empirical**, from a 2026-05-23 IBM
 Quantum run, not derived from substrate first principles.
+
+**The book's 12.84375 for that box-march bound is an arithmetic error**, repeated
+at nine sites: the top panel is `c829_64` and 829/64 = 12.953125, while 12.84375
+is 822/64. The Lean fractions are exact, so only the prose is wrong — and the
+derived figure “85.6% of the target c = 15” should read **86.35%**. Corrected
+here 2026-12-10.
 
 ---
 
@@ -293,11 +299,22 @@ formalises."
 **Example correspondence** — and read the fourth line against the precision
 claim above: a 0.092 gap is not a 150-digit match. This example is the honest
 measure of what the correspondence does at small truncation.
-- Eigenvalue lambda = 0.14333...
-- Predicted t = 14.227
+**The eigenvalue printed here was wrong and is corrected 2026-12-10**: the
+manuscript's example uses **λ = 0.22374** (`ch20:393`,
+`0.2237407168322287`). The page previously said 0.14333, which is a *different*
+eigenvalue — index 12 of the N = 20 table — and maps to t = 22.208, not 14.227.
+- Eigenvalue lambda = **0.22374**...
+- Predicted t = 14.227 (`ch20:395`, 14.226730417712656)
 - Actual 1st zero: rho_1 = 0.5 + 14.135i
-- **Distance: 0.092**
+- **Distance: 0.092** (`ch20:401`, 0.092005275977963 — verified)
 - |zeta(0.5 + 14.227i)| = 0.0735... (near zero, and |zeta| is small throughout this region)
+
+The manuscript presents this both ways, and the caveat is the honest half:
+`ch20:407` calls it "extremely close to an actual zero", while the chapter's own
+register at `:978–984` files it **EMPIRICAL — numerical, not machine-checked**,
+noting the N = 20 table's eigenvalue-to-zero distances run 0.018 to 0.092.
+Appendix H says plainly that the predicted point **is not a zero of the zeta
+function**.
 
 **The real numerical result**, from the chapter's large run: the operator was
 diagonalised at truncation **N = 25,000** over 100,000 integration samples,
@@ -340,14 +357,23 @@ Axiom RH_implies_spectral_bijection :
 
 ### 5.3 Main Equivalence Theorem (Proven)
 
-> **Read the proof, 2026-12-10.** `split` reduces the equivalence to its two
-> directions, and each is discharged by `exact` on one of the **axioms** of
-> §5.2 — items 11 and 12 of the axiom table in §6. So this theorem says: *if you
-> assume both directions, you have both directions.* It is correctly typed,
-> correctly labelled "contingent on axioms" further up, and it establishes
-> nothing about RH. The content of the spectral route lives in §§2–4 — the
-> operator construction, its self-adjointness on the literal mathlib Hilbert
-> space, and the numerical correspondence — not here.
+> **The code below is not in the corpus. Corrected 2026-12-10.** A sweep of
+> every declaration in both trees found `spectral_bijection_iff_RH` nowhere, and
+> found **no instance anywhere** of the pattern this block displays — an `↔`
+> split and discharged by two axioms. The whole Lean corpus has 21 `axiom`
+> declarations, all inside a single **unimported** file
+> (`PF_Lean4_Code/IntervalArithmetic.lean`); no file under `PF/` declares an
+> axiom at all. Coq has exactly one `Axiom` plus 221 `Parameter`, and of 489
+> proofs using `split`, six discharge two or more **conjuncts** from Parameters —
+> in the Navier–Stokes, BSD, polylog and Empirical files. **None is a
+> biconditional, and there is no RH instance.**
+>
+> So treat what follows as illustrative pseudocode that this page has carried
+> since 2025, not as a transcript. What it illustrates is still worth stating:
+> *if* both directions are assumed, the `iff` carries no information about
+> either side. The content of the spectral route lives in §§2–4 — the operator
+> construction, its self-adjointness on the literal mathlib Hilbert space, and
+> the numerical correspondence — not here.
 
 ```coq
 Theorem spectral_bijection_iff_RH :
@@ -453,14 +479,26 @@ Axiom millennium_ch2_clustering :
 
 1. T_3 self-adjoint on L^2([0,1], dx/x) with specified weights — **proved**, on
    the literal mathlib Hilbert space
-2. ~~T_3 compact (Hilbert-Schmidt with norm sqrt(3))~~ — **an axiom** (§3.2), and
-   the `sqrt(3)` norm is not located anywhere in the manuscript
-3. ~~Eigenvalue convergence at rate O(N^{-1}) with constant 0.812~~ — **an
-   axiom** (§3.3) and an empirical constant with zero downstream consumers
+2. ~~T_3 compact (Hilbert-Schmidt with norm sqrt(3))~~ — **this page carries it
+   as an axiom** (§3.2), and **no √3 norm for T₃ exists in the manuscript**.
+   Corrected 2026-12-10: the *manuscript* does not carry a T₃ compactness axiom
+   either — ch20 never addresses T₃'s compactness at all, and the single pointer,
+   `T3SymCompactnessAttempt` (appendix I), is **seven axiom-free theorems**
+   encoding Mayer 1991 §3. Hilbert–Schmidt norms *are* computed in the book, for
+   other operators (ch17, ch21)
+3. ~~Eigenvalue convergence at rate O(N^{-1}) with constant 0.812~~ — **this page
+   carries it as an axiom** (§3.3). In Lean it is a **tombstone**:
+   `eigenvalue_convergence_rate_proven` was deleted 2026-05-13 after being
+   reduced to `∃ A > 0, ∀ N k, True`, with 0.812 as its witness and zero
+   downstream consumers
 4. Eigenvalues are real — **proved**, a consequence of self-adjointness
 5. ~~Bidirectional equivalence: `spectral_bijection_iff_RH` theorem~~ — **the
-   declaration does not exist** in the Lean or Coq trees, and the Coq form shown
-   in §5.3 is `split` on two axioms
+   declaration does not exist** in the Lean or Coq trees. Read that narrowly:
+   `PF/SpectralBijection.lean` is a **live module**, imported by about twenty
+   files, carrying `SpectralZeroBijection`, `spectral_bijection_framework` and
+   `riemann_hypothesis_via_spectral_bijection:554`. What is absent is a
+   **biconditional** between a spectral bijection and RH — the corpus has only
+   one-directional implications into RH
 
 ### Conjectured / Axiomatized
 
@@ -555,7 +593,8 @@ project's work. The implication mathlib's RH ⟹ PF's weaker RH is machine-check
 *are* the two directions of the "equivalence theorem"
 **Numerical Evidence**: eigenvalue-zero correspondence at truncation N = 20
 (150-digit); large run at N = 25,000 scoring 3/10 at 10⁻⁴, 7/10 at 10⁻³, 10/10
-at 10⁻²; box march unconditional for t ∈ [0, 12.84375]
+at 10⁻²; box march unconditional for t ∈ [0, **12.953125**] (the book's
+12.84375 is an arithmetic error at nine sites: 829/64 = 12.953125)
 **Statistical Significance**: ~~P < 10^{-1,520,000}~~ **withdrawn 2026-12-10**
 
 *Last Updated: 2026-12-10 (status corrected; page content from November 2025)*

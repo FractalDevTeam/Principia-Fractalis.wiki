@@ -166,9 +166,9 @@ open gap.
 | Property | Value | Register |
 |---|---|---|
 | Resonance frequency α | 3/2 | **asserted / empirical** — from a 2026-05-23 IBM Quantum run on 143 problems, *not* derived from substrate first principles (ch20) |
-| Eigenvalue convergence | O(N⁻¹), constant 0.812 | empirical, and the correction is real: the book's "exponential convergence" was wrong — the deviation is a pure 1/N law. Zero downstream consumers |
-| Box march | unconditional for t ∈ **[0, 12.84375]** | proved; stuck beyond, which is what the current multi-day build is pushing on |
-| T₃ Hilbert–Schmidt norm | ~~√3~~ | **not located** in the manuscript; the RH page carries compactness as an *axiom*, not a computed norm |
+| Eigenvalue convergence | O(N⁻¹), constant 0.812 | **empirical, and a tombstone.** `eigenvalue_convergence_rate_proven` was **deleted 2026-05-13** after being reduced to `∃ A > 0, ∀ N k, True`; 0.812 was its witness, with zero downstream consumers. It corrects nothing — and **ch20:438 still says "exponential convergence"**, which appendix H's own O(1/N) measurement contradicts. An open book defect, not a repair |
+| Box march | unconditional for t ∈ **[0, 12.953125]** | proved; stuck beyond, which is what the current multi-day build is pushing on. **The book says 12.84375 at nine sites and that is an arithmetic error**: the top panel is `c829_64` and 829/64 = 12.953125 (12.84375 is 822/64). The Lean fractions are exact; only the prose is wrong, and the derived "85.6% of the target c = 15" should read **86.35%** |
+| T₃ Hilbert–Schmidt norm | ~~√3~~ | **no √3 norm for T₃ exists anywhere in the manuscript** (checked on normalised text: zero co-occurrences of a √3 form with any norm symbol or with T₃). But the reason first given here was wrong: ch20 does **not** carry T₃'s compactness as an axiom — it never addresses T₃'s compactness at all, arguing self-adjointness instead, and the one pointer, `T3SymCompactnessAttempt` (appendix I), is **seven axiom-free theorems** encoding Mayer 1991 §3. Hilbert–Schmidt norms *are* computed in the book, for other operators (ch17, ch21) |
 | Statistical significance | ~~P < 10⁻¹,⁵²⁰,⁰⁰⁰~~ | **withdrawn** — zero occurrences in the manuscript and in the Lean tree; see below |
 
 **Where the two withdrawn numbers came from.** The "first 10,000 zeros" in the
@@ -227,40 +227,88 @@ consciousness threshold ch₂ = 0.95 and its 'four independent derivations'"*, a
 it adds that **no proof assistant can settle this.**
 
 **The four derivations are not four, and not independent** — the book says so
-in the same place:
+in the same place. **Corrected 2026-12-10:** an earlier version of this table
+listed Chern–Weil as ch07's fourth route. It is not; "holonomy" appears **zero
+times in ch07**. The Chern–Weil fourth belongs to **ch06's** list (ch06:506) and
+the Lean docstrings — and the book therefore carries **two inconsistent
+"four independent derivations" lists**, five named routes across them, with no
+reconciliation. ch07's own four:
 
-| Route | What the book records |
+| Route (ch07:467) | What the book records |
 |---|---|
-| Shannon entropy maximization | **assumes the conclusion** |
-| Percolation theory threshold | requires a **sign reinterpretation**, admitted in-text |
-| Spectral gap closure | **assumes the conclusion** |
-| Chern–Weil holonomy locking | the Chern–Weil form **cannot carry the number**: `Tr(F∧F)` is not sign-definite (formalized: `nonnegativity_must_be_hypothesised` proves `∀ skew θ, 0 ≤ pf θ` is *false*) and its normaliser is not shown finite |
+| Information theory — Shannon redundancy | **assumes the conclusion** |
+| Percolation theory | requires a **sign reinterpretation**, admitted in-text — and the arithmetic does not close either: ch07:521–531 derives `p_c = 1000/49000 = 0.0204`, then writes `1 − p_c ≈ 1 − 0.05 = 0.95`. **1 − 0.0204 is 0.9796.** No remark anywhere discloses the substitution |
+| Spectral-gap analysis | **assumes the conclusion** |
+| **Empirical EEG validation** — `0.95 ± 0.02` across subjects | a measurement, so **not a derivation of the value at all**; the register itself says it "awaits independent replication" |
 
-**The two numbers in the old table do not measure brains.** `0.9954` is
-`ch₂(NP) = 0.95 + ((φ+¼) − √2)/10` — an algebraic value from a definition with
-**0.95 already baked into it**. The Lean theorem `human_brain_conscious`
-supplies that constant into a one-field structure and closes by `norm_num`: no
-synapse, network or holonomy appears in the proof, only in its docstring. And
-`clinical_accuracy` reads, in full, `∃ (accuracy : ℝ), accuracy = 0.973 := by
-use 0.973` — a theorem that the number exists.
+ch06's fourth route, Chern–Weil holonomy locking, fails differently: the
+Chern–Weil form **cannot carry the number**, because `Tr(F∧F)` is not
+sign-definite. Scope, which matters: what is *formalized* is
+`nonnegativity_must_be_hypothesised`, proving `∀ skew θ, 0 ≤ pf θ` is **false**
+for the **Pfaffian of a skew 4×4 matrix** — and that file states explicitly
+that the bridge `θ∧θ = 2·pf(θ)·e₀₁₂₃` is *"NOT formalized, and deliberately not
+asserted"*, blocked on mathlib having no exterior-power basis at this pin. So
+the conclusion about `Tr(F∧F)` rests on the kernel result **plus one remaining
+textbook step**, and the normaliser is separately not shown finite.
 
-**The clinical figure is real, and it is a measurement, not a theorem.** 97.3%
-is 824 of 847 patients correctly classified (ch30). It carries **zero Lean
-citations across all three clinical chapters**, which the project's claim ledger
-records as *the correct state for a clinical result*. It also does **not**
-measure ch₂: chapters 30–32 compute none of the five ch₂ forms — they use
-digital-sum and band-ratio constructions over EEG, a different observable from
-the gate. It awaits independent replication.
+**The two numbers in the old table do not measure brains.** `human_brain_conscious`
+supplies the literal `0.9954` into a one-field structure and closes by
+`norm_num`: no synapse, network or holonomy appears in the proof, only in its
+docstring. And `clinical_accuracy` reads, in full,
+`∃ (accuracy : ℝ), accuracy = 0.973 := by use 0.973` — a theorem that the number
+exists. Two precisions added 2026-12-10: `0.9954` is the four-decimal
+**rounding** of `ch₂(NP) = 0.95 + ((φ+¼) − √2)/10 = 0.995382…` (defined at
+`MillenniumSixReductions.lean:2779`, with 0.95 literally in the definition
+body, and written `≈` by the corpus itself); and `PF/ChernWeil.lean` makes **no
+reference** to φ, α, NP or that file — the identification is archaeology across
+files, not a link the code makes.
 
-**What is actually proved**, and it is sharper than the old table: the gate
+**The clinical figure is not a measurement either, and that is the book's own
+position.** 97.3% is 824 of 847 (ch30:258), and the arithmetic checks
+(97.2845%). But ch30's `empiricalclaim` note at `:282–290` states the cohort
+**"is not backed by patient-level data held anywhere in this corpus"** and that
+the confusion matrix is **"illustrative rather than measured"** — citing the
+project's own `full_cohort_experiment.py`, which describes a **100-patient
+synthetic cohort**. It carries zero Lean citations across all three clinical
+chapters, which the claim ledger records as the correct state for a clinical
+result, and it awaits independent replication.
+
+**What it measures, stated precisely** (an earlier version of this page
+contradicted itself here): ch30 and ch32 compute `ch₂^clinical`, a coherence
+over base-3 digital sums of EEG band powers, which the book says is **none of
+the five catalogued ch₂ forms** (ch30:219–230, ch32:796). ch31's band ratio
+`|P_β²/(P_δ P_θ)|^{1/3}` **is** the fifth form (ch06:601) — the settlement
+excludes it as a threshold carrier because it is unbounded, making 0.95 a
+waypoint for it rather than a threshold. So "band-ratio constructions, none of
+the five" was wrong as written; the band ratio is one of the five.
+
+**What is actually proved**, at the strength the kernel supports: the gate
 `Θ(ch₂ − 0.95)` is equivalent to a purity bound (`threshold_iff_purity`:
-`Tr(ρ_A²) ≤ 1/20`), it is attainable (maximally mixed on 27 dimensions gives
-26/27), **dimension is necessary but not sufficient** (`pure_state_is_zero`: a
-pure state scores 0 at *any* size), and a pure bipartite state needs both
-factors ≥ 20, hence ternary tower level **≥ 6**. What is *not* proved is 0.95
-itself: every threshold in (8/9, 26/27] has the same first-crossing level, so
-the tower does not pin it, and the claim "0.95 is not a free parameter" is
-**withdrawn as overstated**.
+`19/20 ≤ 1 − p ↔ p ≤ 1/20`), it is attainable at `p = 1/27`, giving 26/27, and
+**dimension is necessary but not sufficient** — `pure_state_is_zero` gives
+`ch₂OfPurity 1 = 0`, dimension-independently, because no dimension parameter
+occurs. Read all three as arithmetic on an unconstrained real named "purity":
+no density matrix, trace or Hilbert space enters the statements.
+
+**Corrected 2026-12-10.** This paragraph previously said a pure bipartite state
+"needs both factors ≥ 20, hence ternary tower level ≥ 6", attributing that to
+`bipartite_needs_both_factors`. **The implication runs the other way.** That
+theorem *assumes* `20 ≤ min dA dB` and concludes
+`20 ≤ dA ∧ 20 ≤ dB ∧ 400 ≤ dA·dB` — it unpacks a min and multiplies, with no
+state, rank, Schmidt decomposition or threshold anywhere in it. The rank
+reasoning that would make both factors *necessary* is in the docstring. The
+tower consequence is a **separate** theorem, `tower_total_level_at_least_six`:
+`3⁵ = 243 < 400 ≤ 729 = 3⁶`.
+
+What is *not* proved is 0.95 itself. The clean result is
+`nineteen_twentieths_not_a_tower_value`: 19/20 is none of the tower's own values
+`1 − 3⁻ᵏ`. The stronger-sounding "every threshold in (8/9, 26/27] has the same
+first-crossing level" is a **remark in the file header**, not a theorem — the
+declaration named for it proves only that 9/10, 19/20 and 24/25 lie in that
+interval and that its width is 2/27, quantifying over no thresholds and
+defining no level function. Either way the conclusion holds: the tower does not
+pin 0.95, and the claim "0.95 is not a free parameter" is **withdrawn as
+overstated**.
 
 ---
 
@@ -268,20 +316,44 @@ the tower does not pin it, and the claim "0.95 is not a free parameter" is
 
 **Corrected 2026-12-10**, on three counts.
 
-**The composition figures are standard cosmology, quoted as background.** The
-manuscript's one composition line reads "70% dark energy, 25% dark matter, 5%
-baryons" (ch28) — the consensus ΛCDM budget, not a framework output. The wiki
-had 69/26/5, which matches neither the book nor Planck exactly.
+**The composition figures are standard cosmology, quoted as background — and
+the book's own numbers disagree with each other.** An earlier version of this
+section called ch28:796's "70% dark energy, 25% dark matter, 5% baryons" the
+manuscript's single composition statement. It is one of at least nine: ch27:56–58
+gives a full budget (`Ω_m ≈ 0.31`, `Ω_Λ ≈ 0.69`, `Ω_k ≈ 0.00`), ch29:64–67 and
+:464–467 give `Ω_b h² = 0.02237`, `Ω_c h² = 0.1200`, `Ω_Λ = 0.6847`, and ch28:72,
+ch27:849 and ch29:680 add more. **70/25/5 contradicts the book's own
+`Ω_m ≈ 0.315` and `Ω_Λ = 0.6847`** — 25 + 5 = 30 against 31.5. The figure this
+page originally carried, 69/26/5, was *closer* to the manuscript's real values
+than the one that replaced it. The consistent budget is **≈ 68.5% / 26.5% / 5%**,
+and none of it is a framework output.
 
-**The dark-matter mechanism is asserted only where nothing has to be derived.**
-"Dark matter is consciousness field fluctuations below the crystallization
-threshold" is in the manuscript — in the **epilogue**, the **glossary** and
-(as "explains dark matter") the **prologue**. It is in **no chapter**. "Dark
-matter" occurs in six chapters; none derives it, and where it does any work —
-ch28 — it is ordinary gravitational halo collapse with the standard citations
-(Press–Schechter, White–Rees). So this is a summary-level claim with no chapter
-behind it: there is no PF dark-matter sector to point a reader at. Marked here
-rather than repeated.
+**The dark-matter mechanism is asserted where nothing has to be derived — but
+not only there.** Two corrections to what this page said on 2026-12-10. First,
+the **prologue does not carry the claim**: prologue:52 says Part II "explains
+dark matter" through consciousness-modified general relativity, which is a
+different and weaker assertion with no mention of field fluctuations or the
+threshold. The crystallization-threshold sentence appears exactly twice, in the
+**epilogue** (`:42`) and the **glossary** (`:40`). Second, "in no chapter" was
+false. The *wording* appears in no chapter, but **two chapters assert a
+consciousness-field mechanism for dark matter**:
+
+* **ch13:328** — "The consciousness field acts like a dark matter-like component
+  with `w_C ≈ −1/3`", in a passage whose own remark at `:320–322` concedes the
+  equation of state is **postulated**.
+* **ch13:592–598** — consciousness boson stars at `m_C ~ 10⁻²² eV` as halo-scale
+  objects, "**as fuzzy dark matter requires**", and as candidates for dark
+  matter halos. The chapter's own 2026 correction remark **strengthens** this
+  reading rather than withdrawing it.
+* **ch14:674** — the "consciousino" as a dark matter candidate, flagged "highly
+  speculative but mathematically consistent".
+
+So there *is* chapter-level content, it is caveated in-chapter, and the epilogue
+and glossary state the consequence flatly. ch28 and ch29 treat dark matter as
+ordinary ΛCDM astrophysics with the standard citations (Press–Schechter,
+White–Rees). The upstream defect is that the epilogue's five physics bullets
+were left uncaveated by the 2026-10-31 pass that repaired the mathematics
+bullet directly below them.
 
 **The dark-energy mechanism is a live research line with a negative result at
 its centre.** The suppression picture `Λ_eff = Λ₀ exp[−ch₂·V]` (ch26) is
@@ -291,16 +363,40 @@ Turning the crank on the chapter's own action gives exponential quintessence in
 which the Pontryagin source **vanishes for a rolling field as the connection's
 own equation of motion** — so consciousness has *zero* effect on background
 cosmology in that branch, and the 10⁻¹²⁰ is not solved but **relocated into an
-initial condition** (φᵢ/M ≈ 276). What *is* kernel-proved on this axis:
-`w = −1 + g/(3H)` exactly, `w ≥ −1` as a theorem — which makes any confirmed
-`w < −1` a **falsifier** of PF's action, and DESI's central values sit on that
-side.
+initial condition** — the frozen configuration needs a preset `φᵢ/M ≈ 276`
+(reduced Planck mass; 283 unreduced) while the field rolls only ~0.2 M per
+Hubble time, so tuning `V₀` to `Ω_Λ` is the fine-tuning **moved**, not removed.
+Three scope items that belong with this: the derivation assumes the base
+identification **X = M⁴, which the corpus does not establish**; it is
+**rolling-only and background-only**, so local conscious regions sit outside it;
+and the prediction is **not PF-specific** — it is the generic exponential
+quintessence class, so a confirmation would confirm the class, not PF.
+
+`w = −1 + g/(3H)` is exact and kernel-proved. **Corrected 2026-12-10 on two
+counts.** First, `w ≥ −1` is not free-standing in Lean: `wEff_ge_neg_one` is the
+*conditional* `0 ≤ g ↔ −1 ≤ w`, and `g ≥ 0` is an **assumed modelling thesis**,
+so the Lean statement is a restatement rather than a derivation; the
+unconditional form comes from the hand-checked quintessence algebra under the
+X = M⁴ assumption above. Second, **`w < −1` is not a falsifier of PF.** PF
+carries **two mutually exclusive cosmologies**, and the corpus kernel-proves a
+statement on each side of `w = −1`: the action's Q = 0 branch never crosses (a
+theorem), while the golden-ratio CPL **ansatz** branch proves a phantom crossing
+at `z = 1/√5` axiom-free (r388). All three pairwise comparisons between the
+branches fail (r389). So a confirmed `w < −1` excludes the **action branch**,
+together with the whole canonical single-field class — and *supports* the ansatz
+branch. As of 2026-11-23 the data points at the ansatz branch and against the
+action branch, the corpus has **not** decided whether the measured zero at
+`z ≈ 0.40` is a crossing or a touch, and DESI's 2.8–4.2σ is the preference for
+dynamical dark energy over ΛCDM — **not** the significance of a phantom
+crossing, a figure that itself halves to 1.4σ on the choice of CMB
+optical-depth prior.
 
 | Figure | Status |
 |---|---|
-| ~~94.3% better fit than ΛCDM~~ | **REFUTED IN THE KERNEL.** `PF/Ch29AdjustedImprovementRefutation.lean` proves `printed_adjusted_not_a_penalised_value`: **no parameter penalty whatsoever yields 94.3%**, because a penalty must move the figure *down* and 94.3% is *above* the chapter's own unadjusted 94.043%. Ten candidate readings were computed; none is 94.3% |
-| Δχ² = 687.3 − 354.2 = **333.1** across 588 dof | the real fit result — **48.5%** of ΛCDM's χ² by the formula as the chapter displays it, 94.04% by the quantity it substitutes. Decisive by BIC on either reading, so the *conclusion* survives — with **two extra fitted parameters**, and the Lean stack does not verify the χ² itself |
-| H₀ = 69.8, Ω_Λ ≈ 0.7 | **DEFINITIONAL, not predictive** — ch27's own words. The corpus certifies only that the constants lie in the cited ranges, which holds *because they are defined to*: arithmetic, not measurement |
+| ~~94.3% better fit than ΛCDM~~ | **REFUTED IN THE KERNEL.** `PF/Ch29AdjustedImprovementRefutation.lean` proves `printed_adjusted_not_a_penalised_value`: no penalty `c > 0` in the form `(Δ−c)/(M+c)` yields 94.3%, because a penalty must move the figure *down* and 94.3% is *above* the chapter's own unadjusted 94.043%. Scope, corrected 2026-12-10: the theorem covers **that one functional form**; six further readings — reduced-χ² 93.385%, AIC 88.898%, BIC 79.061% — are ruled out by hand-computation in the file's table, not by a theorem. All lie below 94.043%, so the conclusion is robust, but "no penalty whatsoever" overstated what is proved |
+| Δχ² = 687.3 − 354.2 = **333.1** | the real fit result. **Corrected 2026-12-10.** The formula the chapter displays (ch29:404–407) divides by **χ²_mod** and gives **94.0%**; measured against ΛCDM's own χ² — what "percentage improvement" conventionally means — it is 333.1/687.3 = **48.5%**. The manuscript conceded exactly this when it repaired the denominator on 2026-10-05, and that acknowledgement was later stripped. This page had the two attributions swapped. The **dof** figure is also not shared: 588 is the modified model's, ΛCDM is quoted at 590, and `no_common_data_count` proves the 9/11 CMB pair underlying both impossible. Obtained with **two extra fitted parameters**, and the Lean stack does not verify the χ² itself |
+| H₀ = 69.8, Ω_Λ ≈ 0.7 | **DEFINITIONAL, not predictive** — ch27's own words. The corpus certifies only `hubble_framework_brackets_local_and_cmb` and `darkEnergyDensity_in_bracket`, both `def`ined constants bracketed by `norm_num`: arithmetic, not measurement |
+| ~~Decisive by BIC on either reading~~ | **misattributed, withdrawn 2026-12-10.** `bic_conclusion_survives_either` proves `10 < 320.37 ∧ 10 < 319.6` — that both of the chapter's **two conflicting ΔBIC values** (ch29:439 corrected, ch29:442 stale) exceed 10. It says nothing about the improvement percentage, and "decisive" is docstring prose: `10` carries no evidential semantics in the kernel |
 
 ---
 

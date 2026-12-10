@@ -102,10 +102,16 @@ From **Chapter 6** (lines 207-216):
 From **Chapter 32: Consciousness Quantification** (ch32_consciousness_quantification.tex):
 
 - **97.3% clinical accuracy** in distinguishing conscious from unconscious
-  states — **a clinical measurement**: 824 of 847 patients (ch30). Zero Lean
-  citations across all three clinical chapters; **awaiting independent
-  replication**; and it measures a *different observable* than the ch₂ gate
-  (digital-sum and band-ratio over EEG, none of the five ch₂ forms)
+  states — **and ch30's own note says it is not a measurement.** `ch30:282–290`
+  states the 847-patient cohort **"is not backed by patient-level data held
+  anywhere in this corpus"** and that the confusion matrix is **"illustrative
+  rather than measured"**, citing a script describing a 100-patient *synthetic*
+  cohort. 824/847 = 97.2845% arithmetically. Zero Lean citations across all three
+  clinical chapters; awaiting independent replication. It also measures a
+  *different observable* than the ch₂ gate: ch30 and ch32 compute
+  `ch₂^clinical` (base-3 digital sums of EEG band powers), none of the five
+  catalogued forms — though ch31's band ratio **is** the fifth form, excluded as
+  a threshold carrier because unbounded. Corrected 2026-12-10
 - **8-channel minimal electrode configuration** validated — same cohort, same
   register
 - ~~**143 problems solved** with 100% fractal coherence~~ — **withdrawn.**
@@ -312,7 +318,16 @@ of them have **no chapter behind them**:
 * **Dark matter.** The mechanism is asserted here, in the glossary, and in the
   prologue — and **in no chapter**. "Dark matter" appears in six chapters; none
   derives it, and where it does any work (ch28) it is ordinary gravitational
-  halo collapse with the standard citations. There is no PF dark-matter sector.
+  halo collapse with the standard citations. **Corrected 2026-12-10:** "no PF
+  dark-matter sector" was too strong, and the prologue does not carry the
+  crystallization-threshold claim — it says Part II "explains dark matter" via
+  consciousness-modified GR. The threshold wording appears in the epilogue
+  (`:42`) and glossary (`:40`) only; but **two chapters do assert a
+  consciousness-field mechanism**: ch13:328 ("a dark matter-like component with
+  `w_C ≈ −1/3`", on a postulated equation of state), ch13:592–598 (consciousness
+  boson stars at `m_C ~ 10⁻²² eV` as fuzzy-dark-matter halos — an identification
+  the chapter's own 2026 remark *strengthens*), and ch14:674 (the "consciousino",
+  flagged "highly speculative").
 * **Dark energy.** The suppression picture is **refuted on both branches**: the
   volume reading gives `g₀/H₀ ≈ 860`, i.e. `w₀ = +285.6`; the static reading
   degenerates to `w = −1`, 4.4σ from DESI. Worse for the mechanism, turning the
@@ -350,10 +365,18 @@ From **Chapter 27**:
 yields 94.3%**, because a penalty must move the figure *down* while 94.3% sits
 *above* the chapter's own unadjusted 94.043%. Ten candidate readings were
 computed; none is 94.3%. The real fit result is
-`Δχ² = 687.3 − 354.2 = 333.1` across 588 degrees of freedom — **48.5%** of
-ΛCDM's χ² by the formula as the chapter displays it, 94.04% by the quantity it
-substitutes. Decisive by BIC on either reading, so the *conclusion* survives —
-obtained with **two extra fitted parameters**, and the Lean stack does not
+`Δχ² = 687.3 − 354.2 = 333.1`. **Corrected 2026-12-10, three ways.** The formula
+the chapter displays (`ch29:404–407`) divides by **χ²_mod** and gives **94.0%**;
+measured against ΛCDM's own χ² — what "percentage improvement" conventionally
+means — it is 333.1/687.3 = **48.5%**. This page had those two attributions
+swapped. The manuscript conceded the point when it repaired the denominator on
+2026-10-05, and the acknowledgement was later stripped. The **588 dof** is the
+modified model's only — ΛCDM is quoted at 590, and `no_common_data_count` proves
+the 9/11 CMB pair underlying both impossible. And **"decisive by BIC on either
+reading" was a misattribution**: `bic_conclusion_survives_either` proves
+`10 < 320.37 ∧ 10 < 319.6`, i.e. that both of the chapter's two *conflicting
+ΔBIC values* exceed 10 — it says nothing about the improvement percentage.
+Obtained with **two extra fitted parameters**, and the Lean stack does not
 verify the χ² itself.
 
 ---
@@ -428,7 +451,7 @@ Different minds. Different paths. Same destination.
 | **1.5 (3/2)** | alpha_RH | Riemann Hypothesis resonance frequency | Ch. 3, 20 |
 | **1.414... (sqrt(2))** | alpha_P | P complexity class frequency | Ch. 3, 21 |
 | **1.868... (phi + 1/4)** | alpha_NP | NP complexity class frequency | Ch. 3, 21 |
-| **97.3%** | — | 824/847 patients classified (ch30) — **clinical measurement**, 0 Lean citations, awaiting replication, different observable from the ch₂ gate | Ch. 30 |
+| **97.3%** | — | 824/847 (ch30) — and ch30's own note calls the matrix **"illustrative rather than measured"**, the cohort not backed by patient-level data in this corpus. 0 Lean citations, awaiting replication, different observable from the ch₂ gate | Ch. 30 |
 | ~~**143**~~ | — | **withdrawn** — **142** entries, all returning the one saturated value 100.000000; the book's own subsection explains why it is not evidence | Ch. 34 |
 | **2.73** | D_fractal | **measured** correlation dimension of matter clustering (ch05) — an input. The Ω-space framing was **retired by the book** | Ch. 5 |
 
@@ -456,12 +479,29 @@ lambda_1^NP = (1/3) * SUM_{k=0}^{2} e^{i*pi*(phi+1/4)*k} ~ 0.5219115
 Delta = 0.5219115 - 0.4327896 = 0.0891219046
 ```
 
+**Register, added 2026-12-10 — this is a third pair, and the book flags it.**
+The quotation is faithful (ch07:280, :287, :291). But `0.0891219046` is produced
+in the corpus from **two different eigenvalue pairs**, with the sign convention
+reversed between them: here `λ₁^NP − λ₁^P` with NP above P, and elsewhere
+`λ₀(P) − λ₀(NP) = 0.2221441469 − 0.1330222423` with P above NP. **Chapter 9
+records exactly this** (`ch09:387`: "the same Δ from a *different* pair,
+0.5219115 − 0.4327896").
+
+And **neither pair is the certified closed form.** `PF/SpectralGap.lean` defines
+`λ₀(P) := π/10/√2 = 0.2221441469` and `λ₀(NP) := π/10/(φ+¼) = 0.1681764182`,
+whose difference `spectral_gap_value` certifies to within 10⁻⁸ of
+**0.0539677287**. The `0.0891219046` figure is the corpus's **empirical
+IBM-hardware** gap, and the disagreement between the two has its own analysis
+file (`SpectralGapInconsistencyAnalysis.lean`) and is recorded in the notation
+table. So this block derives the empirical number, not the closed-form one, and
+it does so from a pair the book itself notes is not the pair used elsewhere.
+
 ## Cosmological Values
 
 | Quantity | Value | Source |
 |----------|-------|--------|
 | Dark Energy | ~70% | standard ΛCDM, quoted as background — not a framework output |
-| Dark Matter | ~25% | standard ΛCDM, quoted as background — **there is no PF dark-matter sector** |
+| Dark Matter | ~25% | standard ΛCDM, quoted as background — and **inconsistent with the book's own** `Ω_m ≈ 0.315` (25+5 = 30). ch13 and ch14 do assert consciousness-field dark-matter mechanisms; no chapter derives the budget |
 | Baryonic Matter | ~5% | standard ΛCDM, quoted as background |
 | ~~LCDM improvement 94.3%~~ | **refuted** | `Ch29AdjustedImprovementRefutation.lean`; the real figure is Δχ² = 333.1 over 588 dof, i.e. 48.5% as displayed |
 

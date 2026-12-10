@@ -324,16 +324,35 @@ The bidirectional structure is essential for scientific rigor:
 
 ### Summary Table
 
-> **Corrected 2026-12-10 — read this table as a pattern, not as results.**
-> Every row works the same way: assume the forward implication as an axiom,
-> assume the backward implication as an axiom, then derive the `iff` by `split`.
-> **An equivalence assumed in both directions carries no information about
-> either side.** And three of the four named theorems do not exist: searched
-> across `PF_Lean4_Code` and `PF_Coq_Code`, `mass_gap_iff_YM`,
-> `L_function_formula_iff_BSD` and `spectral_bijection_iff_RH` have **zero
-> occurrences each**. Only `spectral_gap_iff_P_neq_NP` is present (4 Lean files,
-> 3 Coq) — and the P-vs-NP sector is separately **not faithful**: its legacy
-> carrier satisfies `ClassP = {∅, univ}` by a specification defect.
+> **Corrected 2026-12-10 — read this table as a historical inventory, not as
+> results, and not as a description of the code.** An earlier version of this
+> note said every row works by assuming both directions as axioms and deriving
+> the `iff` by `split`. **A full sweep of both trees found no such instance
+> anywhere.** The whole Lean corpus declares 21 `axiom`s, all inside one
+> **unimported** file (`PF_Lean4_Code/IntervalArithmetic.lean`), and **no file
+> under `PF/` declares an axiom at all**; `PF/IntervalArithmetic.lean`
+> re-declares the same names as proved theorems. Coq has exactly one `Axiom`
+> plus 221 `Parameter`, and of 489 `split` proofs, six discharge two or more
+> **conjuncts** from Parameters — Navier–Stokes ×2, BSD ×2, polylog ×1,
+> Empirical ×1. None is a biconditional; there is no RH instance and no
+> Yang–Mills instance.
+>
+> What *is* true of the table: three of its four named theorems do not exist.
+> `mass_gap_iff_YM`, `L_function_formula_iff_BSD` and `spectral_bijection_iff_RH`
+> have **zero occurrences each** across `PF_Lean4_Code` and `PF_Coq_Code`. Only
+> `spectral_gap_iff_P_neq_NP` is present — 4 Lean files and 3 Coq — and the Coq
+> three are **vacuous**: `Theorem spectral_gap_iff_P_neq_NP : True. Proof. exact
+> I. Qed.` plus two `Prop := True` definitions, so the count is not cross-prover
+> corroboration. The Lean one is a real biconditional but gated on
+> `PolylogEigenvalueConjecture`, and the P-vs-NP sector is separately **not
+> faithful**: its legacy carrier satisfies `ClassP = {∅, univ}` by a
+> specification defect.
+>
+> Two constructions the missing names describe **do** exist, under other
+> spellings: `heegnerHypothesisSatisfied_iff_LDerivativeAtOneNonZero`
+> (`PF/BSD_HeegnerRank1Proof.lean:602`) on the BSD axis, and the live module
+> `PF/SpectralBijection.lean` on the RH axis. Absence of a name is not absence
+> of the construction.
 
 | Problem | Forward Axiom | Backward Axiom | Theorem | Exists? |
 |---------|--------------|----------------|---------|---------|

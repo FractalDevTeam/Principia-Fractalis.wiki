@@ -447,12 +447,21 @@ BSD_Conjecture <=> BSD_LFunctionFormula
 
 **Coq Theorem** (BSD.v, lines 225-231):
 
-> **Read the proof, 2026-12-10.** `split` reduces the equivalence to its two
-> directions and each is discharged by `exact` on an **axiom** —
-> `L_function_formula_implies_BSD` and `BSD_implies_L_function_formula`. So this
-> says: *if you assume both directions, you have both directions.* It
-> establishes nothing about BSD. The name also has **zero occurrences** in
-> `PF_Lean4_Code` and zero in `PF_Coq_Code` as searched 2026-12-10.
+> **The code below is not in the corpus. Corrected 2026-12-10.**
+> `L_function_formula_iff_BSD` has **zero occurrences** in `PF_Lean4_Code` and
+> zero in `PF_Coq_Code`, so the attribution to "BSD.v, lines 225-231" does not
+> resolve. A sweep for the *pattern* it displays — an `↔` split and discharged
+> by two axioms — found **no instance in either tree**: Coq declares exactly one
+> `Axiom` in total, and the six `split` proofs that do lean on global
+> `Parameter`s all discharge **conjuncts**, not directions of a biconditional.
+> Treat what follows as illustrative pseudocode this page has carried since
+> 2025. What it illustrates still holds: an equivalence assumed in both
+> directions establishes nothing about BSD.
+>
+> **The construction the missing name describes does exist**, under another
+> spelling: `heegnerHypothesisSatisfied_iff_LDerivativeAtOneNonZero` at
+> `PF/BSD_HeegnerRank1Proof.lean:602` is an L-derivative ↔ BSD-hypothesis
+> biconditional — real arithmetic, not an assumed pair.
 >
 > **What is real on the BSD axis**, and it is arithmetic rather than
 > assumption: the Heegner-point split is proved, and the rank machinery is an
