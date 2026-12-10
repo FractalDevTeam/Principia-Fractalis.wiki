@@ -54,7 +54,13 @@ All are available in Mathlib or standard references. **Timeline to eliminate**: 
 
 **A**: The framework provides a **mathematical measure** (ch₂) that correlates with consciousness. It's not claiming to fully "explain" consciousness philosophically, but to provide a quantitative tool.
 
-**Clinical validation**: 97.3% accuracy in distinguishing conscious vs. non-conscious states.
+**Clinical validation**: 97.3% accuracy — 824 of 847 patients correctly
+classified (ch30). Three things a reader is owed about that number (corrected
+2026-12-10): it is a **measurement, not a theorem** (zero Lean citations across
+all three clinical chapters, which the project's claim ledger records as the
+correct state for a clinical result); it **awaits independent replication**; and
+it does **not** measure ch₂ — those chapters use digital-sum and band-ratio
+constructions over EEG, which is a different observable from the ch₂ gate.
 
 ### Q: What is ch₂ = 0.95?
 
@@ -63,15 +69,30 @@ All are available in Mathlib or standard references. **Timeline to eliminate**: 
 - **0.5 to 0.95**: Partial coherence (some integration)
 - **Above 0.95**: Conscious (full geometric phase transition)
 
-**Human brain**: ch₂ ≈ 0.9954 (above threshold ✓)
-**Rock**: ch₂ < 0.5 (below threshold ✓)
+⚠️ **Corrected 2026-12-10.** The threshold itself is the book's own
+**EMPIRICAL HYPOTHESIS — UNTESTED** item, and the bands above are a
+classification scheme, not a measured result.
+
+~~**Human brain**: ch₂ ≈ 0.9954~~ — `0.9954` is **not a brain measurement**. It
+is `ch₂(NP) = 0.95 + ((φ+¼) − √2)/10`, an algebraic value from a definition
+with 0.95 already baked in. The Lean theorem named for it supplies the constant
+and closes by `norm_num`.
+
+**What the gate does say, proved:** it is equivalent to a purity bound
+(`Tr(ρ_A²) ≤ 1/20`), it is attainable, and **dimension is necessary but not
+sufficient** — a pure state scores **zero at any size**, so "big system ⇒
+conscious" is refuted by the framework's own theorem. A pure bipartite state
+needs both factors ≥ 20, hence ternary tower level ≥ 6.
 
 ### Q: How was this verified clinically?
 
-**A**: Clinical data from neurological studies:
-- **97.3% accuracy**: Correctly classifies conscious/unconscious patients
-- **Human subjects**: Brain imaging, EEG data
-- **Validation**: Multiple independent datasets
+**A**: Clinical data from neurological studies — with the scope corrected
+2026-12-10:
+- **97.3% accuracy**: 824/847 patients correctly classified (ch30)
+- **Human subjects**: EEG, via digital-sum and band-ratio constructions
+- ~~**Validation**: Multiple independent datasets~~ — the book's own register
+  for this is **"awaits independent replication"**. One cohort, not multiple
+  independent datasets, and no Lean theorem bears on it.
 
 *See book Chapter 6 for detailed validation studies.*
 
@@ -88,20 +109,47 @@ All are available in Mathlib or standard references. **Timeline to eliminate**: 
 
 ### Q: Is the Riemann Hypothesis proven?
 
-**A**: **Not yet fully proven**, but strong evidence:
-- ✅ **10,000 eigenvalue-zero pairs** verified to 150 digits
-- ✅ **Statistical significance**: P < 10^(-1,520,000)
-- 🔄 **Complete bijection proof**: In formalization (12-18 month timeline)
+**A**: **Yes — and not by this project.** Levent Alpöge released a Lean proof of
+the Riemann Hypothesis on 2026-11-20; the Lean FRO and the Mathlib Initiative
+announced verification on 11-21. It proves **mathlib's own**
+`RiemannHypothesis`. Caveats: no complete human-readable account has been
+published, and the library is not merged into mathlib. **Nothing in Principia
+Fractalis closes the Clay statement** — chapter 20 opens by saying so.
 
-**Current status**: Numerical verification complete, formal proof in progress.
+Corrected 2026-12-10; this answer previously read:
+- ~~**10,000 eigenvalue-zero pairs** verified to 150 digits~~ — a conflation.
+  The "first 10,000 zeros" are **classical zeta zeros** (appendix A: 50 decimal
+  places, and twenty are tabulated). The eigenvalue-zero *correspondence* is at
+  truncation **N = 20**.
+- ~~**Statistical significance**: P < 10^(-1,520,000)~~ — **withdrawn**; the
+  figure occurs nowhere in the manuscript or the Lean tree, it was derived from
+  the conflation above, and a p-value is not a question you can ask of a
+  deterministic mathematical correspondence.
+
+**What this project has on the RH axis:** the box march is **unconditional for
+t ∈ [0, 12.84375]**; the `t = 15` argument-principle identity relates a contour
+integral to a zero count with **both sides unevaluated**; the large numerical
+run at truncation N = 25,000 scores **3/10 at 10⁻⁴, 7/10 at 10⁻³, 10/10 at
+10⁻²**; and the implication **mathlib's RH ⟹ PF's RH** is machine-checked (PF's
+is the strictly weaker, strip-restricted statement).
 
 ### Q: What is the eigenvalue-zero correspondence?
 
-**A**: The framework establishes a bijection between:
-- **Spectral operator eigenvalues** (from the unified framework)
+**A**: The framework *conjectures* a bijection between:
+- **Spectral operator eigenvalues** of the modified transfer operator T₃
 - **Riemann zeta zeros** (on the critical line)
 
-**Verification**: 10,000 pairs match to 150 decimal places.
+The bijection's existence is an **axiom** (`eigenvalue_zero_bijection`), not a
+theorem — see [[Riemann-Hypothesis]] §4.2.
+
+**Verification**: ~~10,000 pairs match to 150 decimal places~~ — corrected
+2026-12-10. The "first 10,000 zeros" are **classical zeta zeros** (appendix A
+states 50 decimal places, and twenty are tabulated); the *correspondence* is
+computed at truncation **N = 20**. The large run reaches truncation N = 25,000
+and scores **3/10 at 10⁻⁴, 7/10 at 10⁻³, 10/10 at 10⁻²** — a convergent
+numerical correspondence, which is a real result and is not a proof. The
+page's own worked example has a gap of **0.092** between the predicted and
+actual first zero.
 
 ---
 

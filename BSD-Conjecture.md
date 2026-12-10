@@ -446,6 +446,20 @@ BSD_Conjecture <=> BSD_LFunctionFormula
 ```
 
 **Coq Theorem** (BSD.v, lines 225-231):
+
+> **Read the proof, 2026-12-10.** `split` reduces the equivalence to its two
+> directions and each is discharged by `exact` on an **axiom** —
+> `L_function_formula_implies_BSD` and `BSD_implies_L_function_formula`. So this
+> says: *if you assume both directions, you have both directions.* It
+> establishes nothing about BSD. The name also has **zero occurrences** in
+> `PF_Lean4_Code` and zero in `PF_Coq_Code` as searched 2026-12-10.
+>
+> **What is real on the BSD axis**, and it is arithmetic rather than
+> assumption: the Heegner-point split is proved, and the rank machinery is an
+> **upper-bound engine** — `PairwiseDependent` is equivalent to `rank ≤ 1`. The
+> open frontier is a single fact, that `(0,0)` generates `E_37a1(ℚ)`, which is
+> equivalent to rank = 1. The Clay statement is **not** discharged.
+
 ```coq
 Theorem L_function_formula_iff_BSD :
   BSD_LFunctionFormula <-> BSD_Conjecture.

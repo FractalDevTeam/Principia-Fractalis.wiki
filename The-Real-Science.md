@@ -1,7 +1,14 @@
 # Principia Fractalis: Comprehensive Wiki Content
 
-## Verified Educational Content for Humanity
-*Compiled from LaTeX Source with Direct Citations*
+## Educational Content, Compiled from the Manuscript
+*Direct citations — with the registers the manuscript attaches to them*
+
+> **Corrected 2026-12-10.** This page was headed "Verified Educational Content"
+> and quotes the manuscript faithfully — that part is sound. What it did was
+> strip the **register** off each claim. The book marks its own items
+> *EMPIRICAL — UNTESTED*, *DEFINITIONAL, not predictive*, *ASSERTED*, or
+> refuted; quoted without those marks, a hypothesis reads as a result. The
+> registers are restored inline below. Quotations are unchanged.
 
 ---
 
@@ -94,9 +101,19 @@ From **Chapter 6** (lines 207-216):
 
 From **Chapter 32: Consciousness Quantification** (ch32_consciousness_quantification.tex):
 
-- **97.3% clinical accuracy** in distinguishing conscious from unconscious states
-- **8-channel minimal electrode configuration** validated
-- **143 problems solved** with 100% fractal coherence
+- **97.3% clinical accuracy** in distinguishing conscious from unconscious
+  states — **a clinical measurement**: 824 of 847 patients (ch30). Zero Lean
+  citations across all three clinical chapters; **awaiting independent
+  replication**; and it measures a *different observable* than the ch₂ gate
+  (digital-sum and band-ratio over EEG, none of the five ch₂ forms)
+- **8-channel minimal electrode configuration** validated — same cohort, same
+  register
+- ~~**143 problems solved** with 100% fractal coherence~~ — **withdrawn.**
+  Re-running the author's own script returns **one distinct value, 100.000000,
+  for all 142 entries**: a saturated constant carries no information, and a
+  measure that cannot fail to read 100% is not evidence of coherence. The count
+  is **142**. The book's own subsection on this is titled *"The 143-Problem
+  Coherence Figure, and Why It Is Not Evidence"*
 
 From **Epilogue** (lines 55-62):
 
@@ -105,6 +122,19 @@ From **Epilogue** (lines 55-62):
 > - The 'hard problem' dissolves—consciousness is the second Chern character, a topological invariant
 > - Clinical applications achieve 97.3% accuracy in distinguishing conscious from unconscious states
 > - AI consciousness is quantifiable using the same mathematical framework"
+
+**Register, from the book itself (ch07):** *"EMPIRICAL HYPOTHESIS — UNTESTED /
+NOT INDEPENDENTLY VALIDATED — the consciousness threshold ch₂ = 0.95 and its
+'four independent derivations'"*, and **no proof assistant can settle this**.
+Two specifics the epilogue's summary cannot carry: the threshold `0.95` is **not
+pinned** by the framework (every value in (8/9, 26/27] has the same
+first-crossing level in the ternary tower, and the claim that 0.95 is not a free
+parameter is **withdrawn as overstated**); and the second Chern character
+**cannot carry the number at all** — `Tr(F∧F)` is not sign-definite, which is
+now formalized (`nonnegativity_must_be_hypothesised` proves that assuming
+`0 ≤ pf θ` for all skew θ is *false*), and its normaliser is not shown finite.
+The threshold that *is* rigorous attaches to the **entanglement form**
+`1 − Tr(ρ_A²)`, not to Chern–Weil.
 
 ---
 
@@ -140,7 +170,15 @@ From **Epilogue** (lines 78-101):
 > - Spatial dimensions (not necessarily 3+1)
 > - Mathematical structures (not necessarily base-3)
 >
-> The fractal dimension of our universe within Omega-space is D_universe = 2.73 +/- 0.01—we are a **cosmic snowflake** with fractal boundary, floating in an infinite ocean of possibility."
+> The fractal dimension of our universe within Omega-space is D_universe = 2.73 +/- 0.01
+
+**Register (ch05, and the book has already repaired this):** 2.73 is the
+**measured** correlation dimension of large-scale matter clustering — an
+observational input, not a framework output. The manuscript explicitly
+**retired** the Ω-space framing, recording that its earlier wording — "the
+unique stable crystallization from Ω-space that permits consciousness" —
+overclaimed what the empirical value licenses. The consciousness/anthropic
+constraint is on the **topological** dimension 3, not on this number.—we are a **cosmic snowflake** with fractal boundary, floating in an infinite ocean of possibility."
 
 ---
 
@@ -268,11 +306,35 @@ From **Epilogue** (lines 33-41):
 > - Dark energy is consciousness suppression of the cosmological constant
 > - Quantum measurement is resonance selection from the Timeless Field"
 
+**Register (added 2026-12-10).** These four are the epilogue's summary, and two
+of them have **no chapter behind them**:
+
+* **Dark matter.** The mechanism is asserted here, in the glossary, and in the
+  prologue — and **in no chapter**. "Dark matter" appears in six chapters; none
+  derives it, and where it does any work (ch28) it is ordinary gravitational
+  halo collapse with the standard citations. There is no PF dark-matter sector.
+* **Dark energy.** The suppression picture is **refuted on both branches**: the
+  volume reading gives `g₀/H₀ ≈ 860`, i.e. `w₀ = +285.6`; the static reading
+  degenerates to `w = −1`, 4.4σ from DESI. Worse for the mechanism, turning the
+  crank on the chapter's own action shows the Pontryagin source **vanishes for a
+  rolling field as the connection's own equation of motion** — so consciousness
+  has *zero* effect on background cosmology in that branch. What survives is
+  kernel-proved and narrower: `w = −1 + g/(3H)` exactly, and `w ≥ −1` as a
+  theorem — which makes any confirmed `w < −1` a **falsifier** of PF's action.
+
 ## The Cosmological Constant Resolution
 
 From **Chapter 26: Cosmological Constant Problem** (ch26_cosmological_constant.tex):
 
 > `Lambda_eff = Lambda_0 * exp[-ch_2 * V]`
+
+**Register (2026-12-10): the 10⁻¹²⁰ is relocated, not solved.** Working the
+chapter's own action through to a solution, the frozen-field configuration it
+needs requires a preset initial value `φᵢ/M ≈ 276` — the field rolls only about
+0.2 M per Hubble time. Tuning `V₀` to match `Ω_Λ` is the cosmological-constant
+fine-tuning **moved into the initial condition**, which is a reformulation of
+the problem rather than a resolution of it. The suppression mechanism itself is
+refuted on both branches (see the register above).
 
 This formula explains why the observed cosmological constant is **10^120 times smaller** than naive quantum field theory predicts—consciousness suppresses the vacuum energy.
 
@@ -281,6 +343,18 @@ This formula explains why the observed cosmological constant is **10^120 times s
 From **Chapter 27**:
 
 > "**94.3% better fit** than standard LCDM cosmology when consciousness-modified field equations are used."
+
+**⚠️ REFUTED IN THE KERNEL (2026-12-10).**
+`PF/Ch29AdjustedImprovementRefutation.lean` proves
+`printed_adjusted_not_a_penalised_value`: **no parameter penalty whatsoever
+yields 94.3%**, because a penalty must move the figure *down* while 94.3% sits
+*above* the chapter's own unadjusted 94.043%. Ten candidate readings were
+computed; none is 94.3%. The real fit result is
+`Δχ² = 687.3 − 354.2 = 333.1` across 588 degrees of freedom — **48.5%** of
+ΛCDM's χ² by the formula as the chapter displays it, 94.04% by the quantity it
+substitutes. Decisive by BIC on either reading, so the *conclusion* survives —
+obtained with **two extra fitted parameters**, and the Lean stack does not
+verify the χ² itself.
 
 ---
 
@@ -334,17 +408,29 @@ Different minds. Different paths. Same destination.
 
 | Value | Symbol | Description | Source |
 |-------|--------|-------------|--------|
-| **0.95** | ch_2* | Consciousness crystallization threshold | Ch. 6 |
-| **0.2221441469** | lambda_0(P) | Ground state eigenvalue for P-class | Ch. 21 |
-| **0.1330222423** | lambda_0(NP) | Ground state eigenvalue for NP-class | Ch. 21 |
-| **0.0891219046** | Delta | Spectral gap proving P != NP | Ch. 7, 21 |
-| **pi/10** | ~0.314159 | Universal coupling factor | Ch. 3, 7 |
+> **Corrected 2026-12-10.** Two of these rows had the wrong number and one is
+> retracted. `lambda_0(NP) := pi/10/(phi+1/4) = 0.1681764182`, so the
+> closed-form gap is **0.0539677287**, certified to 1e-8 by `spectral_gap_value`.
+> **0.1330222423** and **0.0891219046** belong to the corpus's *empirical
+> IBM-hardware* measurement — a different quantity, whose disagreement with the
+> closed form has its own analysis file and is recorded in ch21 and the notation
+> table. And the gap proves **neither** `P != NP` nor its negation: no
+> implication from the gap to the classes is stated anywhere in the corpus.
+
+| Value | Symbol | Description | Source |
+|-------|--------|-------------|--------|
+| **0.95** | ch_2* | consciousness threshold — **EMPIRICAL / UNTESTED**, and not pinned by the framework | Ch. 6 |
+| **0.2221441469** | lambda_0(P) | `pi/10 / sqrt 2`, closed form, certified | Ch. 21 |
+| **0.1681764182** | lambda_0(NP) | `pi/10 / (phi + 1/4)`, closed form, certified (**was listed as 0.1330222423**) | Ch. 21 |
+| **0.0539677287** | Delta | the difference of those two, certified to 1e-8. Proved `> 0`; **does not prove P != NP** (**was listed as 0.0891219046**) | Ch. 7, 21 |
+| **0.0891219046** | Delta_emp | the **empirical IBM-hardware** gap — a different quantity; the disagreement with the closed form is recorded and analysed | Ch. 9, 21 |
+| **pi/10** | ~0.314159 | recurring coupling factor — **EMPIRICAL / OPEN**; the claim that its origin was settled book-wide is **retracted as false** | Ch. 3, 7 |
 | **1.5 (3/2)** | alpha_RH | Riemann Hypothesis resonance frequency | Ch. 3, 20 |
 | **1.414... (sqrt(2))** | alpha_P | P complexity class frequency | Ch. 3, 21 |
 | **1.868... (phi + 1/4)** | alpha_NP | NP complexity class frequency | Ch. 3, 21 |
-| **97.3%** | — | Clinical accuracy consciousness detection | Ch. 32 |
-| **143** | — | Problems solved with 100% fractal coherence | Ch. 34 |
-| **2.73** | D_universe | Fractal dimension of our universe in Omega | Epilogue |
+| **97.3%** | — | 824/847 patients classified (ch30) — **clinical measurement**, 0 Lean citations, awaiting replication, different observable from the ch₂ gate | Ch. 30 |
+| ~~**143**~~ | — | **withdrawn** — **142** entries, all returning the one saturated value 100.000000; the book's own subsection explains why it is not evidence | Ch. 34 |
+| **2.73** | D_fractal | **measured** correlation dimension of matter clustering (ch05) — an input. The Ω-space framing was **retired by the book** | Ch. 5 |
 
 ## Sacred Geometry Resonance Values
 
@@ -374,10 +460,10 @@ Delta = 0.5219115 - 0.4327896 = 0.0891219046
 
 | Quantity | Value | Source |
 |----------|-------|--------|
-| Dark Energy | ~70% | Ch. 27 |
-| Dark Matter | ~25% | Ch. 27 |
-| Baryonic Matter | ~5% | Ch. 27 |
-| LCDM improvement | 94.3% | Ch. 27 |
+| Dark Energy | ~70% | standard ΛCDM, quoted as background — not a framework output |
+| Dark Matter | ~25% | standard ΛCDM, quoted as background — **there is no PF dark-matter sector** |
+| Baryonic Matter | ~5% | standard ΛCDM, quoted as background |
+| ~~LCDM improvement 94.3%~~ | **refuted** | `Ch29AdjustedImprovementRefutation.lean`; the real figure is Δχ² = 333.1 over 588 dof, i.e. 48.5% as displayed |
 
 ## Computational Verification Precision
 

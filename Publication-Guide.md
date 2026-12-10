@@ -41,7 +41,9 @@
   year = {2025},
   chapter = {6},
   pages = {123--156},
-  note = {Clinical validation: 97.3\% accuracy},
+  note = {Clinical measurement (not formalised): 97.3\% = 824/847 patients,
+          single cohort, awaiting independent replication; measures a
+          band-ratio/digital-sum EEG observable, not the ch_2 gate},
   url = {https://github.com/FractalDevTeam/Principia-Fractalis}
 }
 ```
@@ -56,7 +58,11 @@
   year = {2025},
   chapters = {12--14},
   pages = {267--324},
-  note = {10,000 pairs verified, P < 10^{-1,520,000}},
+  note = {Eigenvalue-zero correspondence at truncation N = 20 (150-digit);
+          large run N = 25000 scores 3/10 at 1e-4, 7/10 at 1e-3, 10/10 at
+          1e-2. The "10,000 pairs" and "P < 10^{-1,520,000}" figures are
+          WITHDRAWN (2026-12-10): the 10,000 are classical zeta zeros, and the
+          p-value does not occur in the manuscript or the Lean tree},
   url = {https://github.com/FractalDevTeam/Principia-Fractalis}
 }
 ```
@@ -225,7 +231,9 @@
 **Figures** (max 4):
 1. Spectral gap diagram (α_P vs α_NP)
 2. Consciousness phase transition (ch₂ threshold)
-3. Clinical validation data (97.3% accuracy)
+3. Clinical data (97.3% = 824/847, one cohort) — label it a **measurement
+   awaiting replication**, not validation of ch₂; it measures a different
+   observable than the gate
 4. Lean proof tree (verification structure)
 
 **Supplementary Material** (extensive):
@@ -322,7 +330,25 @@
 - **Answer**: Lean is industry-standard, used for Mathlib (>1M lines verified), kernel is minimal and well-audited
 
 **5. "Why should we believe the consciousness claims?"**
-- **Answer**: 97.3% clinical accuracy, four independent derivations, human brain validation
+- **Answer (rewritten 2026-12-10 — the previous answer was wrong on all three
+  counts, and a referee would have found it in an afternoon)**: *You shouldn't
+  yet, and the book says so.* The threshold ch₂ ≥ 0.95 is the manuscript's own
+  **EMPIRICAL HYPOTHESIS — UNTESTED / NOT INDEPENDENTLY VALIDATED** item; no
+  proof assistant can settle it. The "four independent derivations" are not
+  independent — by the book's own account two of them **assume the conclusion**,
+  the percolation route needs a **sign reinterpretation**, and the Chern–Weil
+  route **cannot carry a number** (`Tr(F∧F)` is not sign-definite, formalized).
+  The 97.3% is a single-cohort clinical measurement (824/847) of a **different
+  observable** than the gate, with no Lean counterpart. And "human brain
+  validation" refers to a theorem that *supplies* the constant 0.9954 — itself
+  an algebraic value with 0.95 baked into its definition — and closes by
+  `norm_num`.
+- **What to claim instead**, all proved: the gate is equivalent to a purity
+  bound `Tr(ρ_A²) ≤ 1/20`; it is attainable; **dimension is necessary but not
+  sufficient**, since a pure state scores zero at any size; and a pure bipartite
+  state needs both factors ≥ 20, forcing ternary tower level ≥ 6. That is a
+  real structural result about a threshold, and it is independent of whether
+  0.95 is the right number.
 
 ### Response Strategy
 

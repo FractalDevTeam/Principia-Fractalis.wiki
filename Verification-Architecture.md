@@ -2,13 +2,27 @@
 
 ## Overview
 
+> **Corrected 2026-12-10.** The paragraph below describes three *independent*
+> systems *cross-validating* the same claims. **That is not what the layers do,
+> and `PF_Coq_Code/README.md` withdrew the claim in July 2026**: *"Any citation
+> of cross-prover verification must point at `PF_Real/`, never at `PF/`."*
+> Measured 2026-12-09: `PF/` is 761 files and 9,866 `Qed.`, **77.7% of them the
+> one-line `exact I.` proving `True`** — a structural-shape mirror, not a second
+> proof. Only `PF_Real/` (5 files, 141 theorems, zero `exact I`, zero axioms)
+> is citable as cross-prover content, and the central theorem
+> `T_infinity_rigidity` is **not mirrored in Coq at all**, because Rocq/mathcomp
+> has no C*-algebra theory. The whole Coq tree does now compile — 684/684 files,
+> 0 errors — which is worth having and is a different claim. See [[Home]] for
+> the corrected layer table. The rest of this page is retained as the technical
+> description of the three systems.
+
 Principia Fractalis employs a **triple-layer verification architecture** to provide mathematically rigorous assurance of its formal proofs. This architecture uses three independent verification systems to cross-validate claims, minimizing the risk of undetected errors in any single proof assistant.
 
 | Layer | System | Purpose | Status |
 |-------|--------|---------|--------|
 | 1 | PF_Canonical (Lean 4) | Primary formalization | 33 theorems, 0 sorries |
 | 2 | PF_L4L (Lean-for-Lean) | Meta-verification and axiom audit | 80+ axioms catalogued |
-| 3 | PF_Coq (Coq 8.18+) | Independent cross-validation | 9 files, 4 contracts |
+| 3 | PF_Coq (Rocq 9.1.0 + mathcomp 2.5.0) | **Not** independent cross-validation — see the note above. Structural-shape mirror, plus a small citable core | **684/684 files compile**; `PF/` 761 files / 9,866 `Qed.` of which **77.7% are `exact I.`**; `PF_Real/` 5 files / 141 theorems / 0 axioms |
 
 ---
 
@@ -194,6 +208,18 @@ axiom BSD_implies_L_function_formula : BSD_conjecture -> L_formula
 ## 4. Layer 3: PF_Coq (Coq Cross-Validation)
 
 ### 4.1 Overview
+
+> **Corrected 2026-12-10.** The sentence below — "proves the same core
+> theorems using an entirely different implementation" — is **the exact claim
+> `PF_Coq_Code/README.md` withdrew as false on 2026-07-26.** Measured
+> 2026-12-09: the tree compiles end to end (684/684 files, Rocq 9.1.0 +
+> mathcomp 2.5.0, 0 errors), and **77.7% of `PF/`'s 9,866 `Qed.` are the
+> one-line `exact I.`, which proves `True`** — the same *shape* as the Lean
+> statement, not the same theorem. The project's central theorem,
+> `T_infinity_rigidity`, is **not mirrored here at all**: Rocq/mathcomp has no
+> C*-algebra theory. What *is* independent content is `PF_Real/`: 5 files, 141
+> theorems, zero `exact I`, zero axioms, zero `Admitted`, 27 `Print
+> Assumptions` all "Closed under the global context".
 
 PF_Coq provides independent verification using the Coq proof assistant. It mirrors the Lean axiom structure exactly and proves the same core theorems using an entirely different implementation.
 
@@ -457,6 +483,10 @@ STATUS: VERIFIED
 
 ### 8.2 What It Does Not Guarantee
 
+- **That the Lean and Coq trees prove the same theorems.** They do not, and
+  this list omitted the one thing that actually fails: `PF/` is 77.7%
+  `exact I.` proving `True`, and `T_infinity_rigidity` has no Coq counterpart.
+  Cross-prover content means `PF_Real/` and nothing else (added 2026-12-10).
 - Correctness of the axioms themselves (these encode mathematical assumptions)
 - Physical validity of consciousness/calibration axioms
 - Absence of bugs in both Lean and Coq simultaneously (highly unlikely but theoretically possible)

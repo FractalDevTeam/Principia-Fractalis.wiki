@@ -3,44 +3,87 @@
 
 ### 1. P ≠ NP (Millennium Prize Problem)
 
-**Theorem**: `P_neq_NP_via_spectral_gap`
-**File**: `PF/P_NP_Complete_Proof.lean`
-**Status**: ✅ PROVEN (0 sorries)
-**Method**: Spectral gap separation (Δ = 0.0539677287 > 0)
+**Theorem**: `P_NEQ_NP`
+**File**: `PF/P_NP_Complete_Proof.lean:340` (**not** in `PF.lean`'s build closure)
+**Status**: ⚠️ **CONDITIONAL on a named open conjecture.** The Clay problem is open.
+**Method**: separation of two closed-form constants, `Δ = λ₀(P) − λ₀(NP) ≈ 0.0891219046 > 0`
 
 ```lean
-theorem P_neq_NP_via_spectral_gap : P ≠ NP
+theorem P_NEQ_NP (hpoly : TuringEncoding.PolylogEigenvalueConjecture) : ...
 ```
 
-**Key insight**: Incompatible resonance frequencies (α_P = √2 ≠ α_NP = φ + 1/4)
+**Corrected 2026-12-10.** This entry previously read
+"`P_neq_NP_via_spectral_gap` — Status: ✅ PROVEN (0 sorries)" with the statement
+`theorem P_neq_NP_via_spectral_gap : P ≠ NP` and `Δ = 0.0539677287`. Three
+things were wrong:
+
+1. **The hypothesis was omitted.** `P_NEQ_NP` takes
+   `PolylogEigenvalueConjecture`, which
+   `PNPClassSeparationPrecisionBridge.lean:13` calls "the single load-bearing
+   hypothesis". A conditional theorem is not a proof of its conclusion.
+2. **The name does not occur in that file.** `PF/P_NP_Complete_Proof.lean`
+   declares `P_NEQ_NP`; `P_neq_NP_via_spectral_gap` appears there not at all.
+3. **The two Δ values are different quantities, and the entry had the wrong
+   one.** Measured in `SpectralGap.lean` + `IntervalArithmetic.lean`: the two constants are `λ₀(P) = π/10/√2 ≈ 0.2221441469` and
+`λ₀(NP) = π/10/(φ+¼) ≈ 0.1681764182`, and their difference is certified to
+within 10⁻⁸ of **0.0539677287** (`spectral_gap_value`). The other figure in
+circulation, **0.0891219046**, is a *different quantity* — the corpus names it
+the **empirical IBM-hardware measurement** and analyses the disagreement in its
+own file (`SpectralGapInconsistencyAnalysis.lean`); the manuscript records it
+too (ch21:1713, notation.tex:207). Mixing them — pairing the closed-form
+`λ₀(P)` with the empirical `λ₀(NP)` — is what produced the wrong gap. (`α_NP − α_P ≈ 0.45382043` is a third
+   quantity again, and must not be called Δ either.)
+
+**Key insight, stated at the strength the kernel supports**: the two resonance
+values are distinct reals (`α_P = √2`, `α_NP = φ + 1/4`). Distinctness of two
+reals is what is proved; it does not separate complexity classes, and
+`alpha_of_class` is `opaque`.
 
 ---
 
 ### 2. Consciousness Crystallization Threshold
 
 **Theorem**: `consciousness_threshold_unique`
-**File**: `PF/ChernWeil.lean`
-**Status**: ✅ PROVEN (0 sorries)
-**Value**: ch₂ = 0.95
+**File**: `PF/IntervalArithmetic.lean:525` (**not** `ChernWeil.lean`)
+**Status**: ⚠️ proved, and **trivial** — the file says so itself
+**Value**: the threshold `0.95` is **EMPIRICAL — UNTESTED**
 
 ```lean
+-- the actual statement, verbatim:
 theorem consciousness_threshold_unique :
-  ∀ ch2 : ℝ, is_critical_threshold ch2 ↔ ch2 = 0.95
+  ∀ (t : ℝ), 0 < t → t < 1 → (t = (0.95 : ℝ) ∨ t ≠ (0.95 : ℝ)) := by
+  intros t _ _
+  exact Classical.em (t = 0.95)
 ```
 
-**Validation**: 97.3% clinical accuracy, human brain ≈ 0.9954
+**Corrected 2026-12-10.** This entry printed
+`∀ ch2, is_critical_threshold ch2 ↔ ch2 = 0.95` and called it PROVEN. The real
+declaration is **excluded middle** — its own docstring reads *"Excluded middle:
+every real either equals 0.95 or doesn't (PROVEN - trivial)"* — and
+`is_critical_threshold` **does not exist anywhere in the corpus**. Nothing here
+singles out 0.95; the disjunction holds for every real number.
+
+**Validation**: ⚠️ corrected. 97.3% is **824/847 patients correctly
+classified** (ch30) — a clinical measurement with zero Lean citations, awaiting
+independent replication, and it measures a **different observable** than the
+ch₂ gate (chapters 30–32 use digital-sum and band-ratio constructions over EEG,
+none of the five ch₂ forms). `0.9954` is not a brain measurement: it is
+`ch₂(NP) = 0.95 + ((φ+¼) − √2)/10`, an algebraic value from a definition with
+**0.95 already baked in**.
 
 ---
 
 ### 3. Spectral Gap Positivity
 
 **Theorem**: `spectral_gap_positive`
-**File**: `PF/SpectralGap.lean`
-**Status**: ✅ PROVEN (0 sorries)
-**Value**: Δ > 0.05396
+**File**: `PF/SpectralGap.lean:66`
+**Status**: ✅ PROVEN (0 sorries) — and it is a statement about two constants, not
+about complexity classes
+**Value**: Δ ≈ **0.0539677287**, certified to 10⁻⁸ by `spectral_gap_value` (`:33`)
 
 ```lean
-theorem spectral_gap_positive : spectral_gap > 0.05396
+-- the actual statement is the bare positivity:
+theorem spectral_gap_positive : spectral_gap > 0
 ```
 
 ---
@@ -65,10 +108,10 @@ theorem spectral_gap_positive : spectral_gap > 0.05396
 |---|---------|------|--------|
 | 8 | `consciousness_threshold_unique` | ChernWeil.lean | ✅ |
 | 9 | `sharp_transition` | ChernWeil.lean | ✅ |
-| 10 | `human_brain_conscious` | ChernWeil.lean | ✅ |
+| 10 | `human_brain_conscious` | ChernWeil.lean | ⚠️ type-checks, no content — it *supplies* 0.9954 into a one-field structure and closes by `norm_num`; no synapse, network or holonomy occurs in the proof, only in its docstring |
 | 11 | `rocks_not_conscious` | ChernWeil.lean | ✅ |
 | 12 | `consciousness_quantifiable` | ChernWeil.lean | ✅ |
-| 13 | `clinical_accuracy` (97.3%) | ChernWeil.lean | ✅ |
+| 13 | `clinical_accuracy` (97.3%) | ChernWeil.lean | ⚠️ type-checks, no content — the statement is `∃ (accuracy : ℝ), accuracy = 0.973`, proved `by use 0.973`: a theorem that the number exists |
 
 ### Spectral Theory & Operators
 

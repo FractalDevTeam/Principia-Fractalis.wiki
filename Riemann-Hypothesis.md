@@ -1,6 +1,30 @@
 # Riemann Hypothesis via Spectral Bijection
 
-**Status**: FRAMEWORK EQUIVALENCE ESTABLISHED - Bidirectional correspondence proven contingent on axioms
+**Status**: ⚠️ **THE CLAY STATEMENT IS NOT CLOSED HERE**, and chapter 20 says
+so in its first line: *"Nothing in this chapter closes the Clay statement."*
+This page read "FRAMEWORK EQUIVALENCE ESTABLISHED"; corrected 2026-12-10. The
+construction below is real and worth reading — what changes is what it is
+claimed to establish.
+
+**RH was proved in 2026, by someone else.** Levent Alpöge released a Lean proof
+on 2026-11-20; the Lean FRO and the Mathlib Initiative announced verification on
+11-21. It proves **mathlib's own** `RiemannHypothesis`, matched against mathlib's
+statement by two independent comparison tools. Caveats that travel with it: no
+complete human-readable account has been published, the library is **not merged
+into mathlib**, and it is **not this project's work and upgrades nothing on this
+page**.
+
+**Two different statements.** mathlib's `RiemannHypothesis`
+(`Mathlib/NumberTheory/LSeries/RiemannZeta.lean:156`) quantifies over the whole
+plane and excludes the trivial zeros by naming them. PF's
+(`PF/SpectralBijection.lean:512`) is restricted to the critical strip, so it is
+**strictly weaker**; they are classically equivalent only via the
+no-zeros-outside-the-strip theorem, which is a theorem and not definitional.
+The direction **mathlib ⟹ PF** is machine-checked with both statements pinned by
+`rfl` (`PF/Analytic/ExternalRHBridge_2026_11_30.lean`, 9 declarations, one
+axiom-free); the converse is a named open Prop, not a result. That file also
+proves the cost: **given mathlib's RH, every PF implication concluding in PF's
+RH is inert** (`provable_consequent_is_inert`).
 
 **Formal Verification**: Coq (`RH.v`) and Lean 4 (`RH_Equivalence.lean`)
 
@@ -10,7 +34,20 @@
 
 This page documents the Principia Fractalis approach to the Riemann Hypothesis (RH) through spectral analysis of a modified transfer operator. The framework establishes a **bidirectional equivalence** between spectral properties of the operator T_3 and the classical RH statement.
 
-**Key Result**: `spectral_bijection_iff_RH : RH_SpectralBijection <-> RiemannHypothesis`
+**Key Result**: ~~`spectral_bijection_iff_RH : RH_SpectralBijection <-> RiemannHypothesis`~~
+— **withdrawn 2026-12-10.** Neither `spectral_bijection_iff_RH` nor
+`RH_SpectralBijection` occurs anywhere in the Lean tree, and the equivalence as
+stated in Coq below (§5.3) is `split` applied to the two **axioms** of §5.2, so
+it assumes both directions rather than proving either. Chapter 20's scope line:
+*"No Lean theorem in this corpus matches the Clay RH statement."*
+
+**What this page's construction does carry**, measured: the box march is
+**unconditional for t ∈ [0, 12.84375]** and stuck beyond; the `t = 15`
+argument-principle identity
+(`xi_T15_zero_count_identity_unconditional`) relates a contour integral to a
+zero count with **both sides unevaluated** — not a zero count, not finite-height
+RH; and the `α = 3/2` anchor is **asserted / empirical**, from a 2026-05-23 IBM
+Quantum run, not derived from substrate first principles.
 
 ---
 
@@ -243,18 +280,38 @@ Axiom eigenvalue_zero_bijection : EigenvalueZeroBijection.
 
 ### 4.3 Numerical Evidence
 
-**Precision**: 150-digit verification of 10,000 eigenvalue-zero pairs
+**Precision**: ~~150-digit verification of 10,000 eigenvalue-zero pairs~~
+⚠️ **Corrected 2026-12-10 — this conflated two different things.** The "first
+10,000 zeros" in the corpus are **classical zeta zeros** (appendix A, which
+states 50 decimal places and whose own correction note records that **twenty**
+are tabulated). The eigenvalue-zero *correspondence* is computed at truncation
+**N = 20**, and chapter 20 calls it *"a conditional reduction, not a Clay-form
+proof"* — adding that classical 150-digit verification of zeta zeros, a known
+computation since Riemann and Gram, "is not what either of these Lean theorems
+formalises."
 
-**Example correspondence**:
+**Example correspondence** — and read the fourth line against the precision
+claim above: a 0.092 gap is not a 150-digit match. This example is the honest
+measure of what the correspondence does at small truncation.
 - Eigenvalue lambda = 0.14333...
 - Predicted t = 14.227
 - Actual 1st zero: rho_1 = 0.5 + 14.135i
-- Distance: 0.092
-- |zeta(0.5 + 14.227i)| = 0.0735... (extremely close to zero)
+- **Distance: 0.092**
+- |zeta(0.5 + 14.227i)| = 0.0735... (near zero, and |zeta| is small throughout this region)
 
-**Statistical significance**: P < 10^{-1,520,000}
+**The real numerical result**, from the chapter's large run: the operator was
+diagonalised at truncation **N = 25,000** over 100,000 integration samples,
+scoring **3/10 at 10⁻⁴, 7/10 at 10⁻³, 10/10 at 10⁻²**, with total error
+`Δ_Σ = 0.0059` — down from 0.089 at N = 600, 0.032 at N = 2,000, 0.023 at
+N = 5,000 and 0.0118 at N = 15,000. A convergent numerical correspondence, which
+is a real finding and is not a proof.
 
-This probability is computed from the joint probability of 10,000 independent 150-digit matches occurring by chance, which is astronomically small.
+**Statistical significance**: ~~P < 10^{-1,520,000}~~ — **WITHDRAWN.** The figure
+occurs nowhere in the manuscript or the Lean tree. It was computed from "10,000
+independent 150-digit matches", so it inherits the conflation corrected above;
+and a p-value asks how often chance would produce this, which is not a question
+about a deterministic mathematical correspondence. No significance claim belongs
+on this axis.
 
 ---
 
@@ -282,6 +339,15 @@ Axiom RH_implies_spectral_bijection :
 ```
 
 ### 5.3 Main Equivalence Theorem (Proven)
+
+> **Read the proof, 2026-12-10.** `split` reduces the equivalence to its two
+> directions, and each is discharged by `exact` on one of the **axioms** of
+> §5.2 — items 11 and 12 of the axiom table in §6. So this theorem says: *if you
+> assume both directions, you have both directions.* It is correctly typed,
+> correctly labelled "contingent on axioms" further up, and it establishes
+> nothing about RH. The content of the spectral route lives in §§2–4 — the
+> operator construction, its self-adjointness on the literal mathlib Hilbert
+> space, and the numerical correspondence — not here.
 
 ```coq
 Theorem spectral_bijection_iff_RH :
@@ -381,11 +447,20 @@ Axiom millennium_ch2_clustering :
 
 ### Proven (within framework)
 
-1. T_3 self-adjoint on L^2([0,1], dx/x) with specified weights
-2. T_3 compact (Hilbert-Schmidt with norm sqrt(3))
-3. Eigenvalue convergence at rate O(N^{-1}) with constant 0.812
-4. Eigenvalues are real (consequence of self-adjointness)
-5. Bidirectional equivalence: `spectral_bijection_iff_RH` theorem
+> **Corrected 2026-12-10.** Three of these five are not rigorously proven; two
+> of them this page itself labels **(Axiom)** in §§3.2–3.3, and the fifth does not
+> exist.
+
+1. T_3 self-adjoint on L^2([0,1], dx/x) with specified weights — **proved**, on
+   the literal mathlib Hilbert space
+2. ~~T_3 compact (Hilbert-Schmidt with norm sqrt(3))~~ — **an axiom** (§3.2), and
+   the `sqrt(3)` norm is not located anywhere in the manuscript
+3. ~~Eigenvalue convergence at rate O(N^{-1}) with constant 0.812~~ — **an
+   axiom** (§3.3) and an empirical constant with zero downstream consumers
+4. Eigenvalues are real — **proved**, a consequence of self-adjointness
+5. ~~Bidirectional equivalence: `spectral_bijection_iff_RH` theorem~~ — **the
+   declaration does not exist** in the Lean or Coq trees, and the Coq form shown
+   in §5.3 is `split` on two axioms
 
 ### Conjectured / Axiomatized
 
@@ -395,9 +470,16 @@ Axiom millennium_ch2_clustering :
 
 ### Numerical Evidence (Supporting Conjectures)
 
-1. 150-digit precision correspondence for first 10,000 zeros
-2. Statistical significance P < 10^{-1,520,000}
-3. Eigenvalue convergence constant 0.812 validated numerically
+1. ~~150-digit precision correspondence for first 10,000 zeros~~ — corrected:
+   the 10,000 are **classical zeta zeros**; the *correspondence* is at
+   truncation N = 20. See §4.3
+2. ~~Statistical significance P < 10^{-1,520,000}~~ — **withdrawn**; occurs
+   nowhere in the manuscript or the Lean tree
+3. Eigenvalue convergence constant 0.812 validated numerically — this one
+   holds, and it is what corrected the book's "exponential convergence" to a
+   pure 1/N law
+4. **The real headline:** truncation N = 25,000 over 100,000 samples scores
+   **3/10 at 10⁻⁴, 7/10 at 10⁻³, 10/10 at 10⁻²**, total error 0.0059
 
 ---
 
@@ -466,9 +548,14 @@ From Chapter 20 of Principia Fractalis:
 
 ---
 
-**Status**: Bidirectional equivalence established via axioms
-**Axioms**: 10 core + 2 equivalence = 12 total
-**Numerical Evidence**: 10,000 zeros, 150-digit precision
-**Statistical Significance**: P < 10^{-1,520,000}
+**Status**: the Clay statement is **not closed here** (ch20's own first line).
+RH was **proved externally** on 2026-11-20 and verified 11-21 — not this
+project's work. The implication mathlib's RH ⟹ PF's weaker RH is machine-checked.
+**Axioms**: 10 core + 2 equivalence = 12 total — and the 2 equivalence axioms
+*are* the two directions of the "equivalence theorem"
+**Numerical Evidence**: eigenvalue-zero correspondence at truncation N = 20
+(150-digit); large run at N = 25,000 scoring 3/10 at 10⁻⁴, 7/10 at 10⁻³, 10/10
+at 10⁻²; box march unconditional for t ∈ [0, 12.84375]
+**Statistical Significance**: ~~P < 10^{-1,520,000}~~ **withdrawn 2026-12-10**
 
-*Last Updated: November 2025*
+*Last Updated: 2026-12-10 (status corrected; page content from November 2025)*

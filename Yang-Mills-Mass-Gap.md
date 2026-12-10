@@ -2,7 +2,21 @@
 
 ## Principia Fractalis Chapter 23 - Formal Verification Contract
 
-**Status:** Coq Contract Verified
+**Status:** ⚠️ **Mass-gap value WITHDRAWN (2026-12-10).** Every `420.43 MeV`
+on this page — § mass gap, the Coq definition, the lattice-QCD comparison, and
+the §12.1 summary — derives from ωc = 2.13198462, which **Chapter 23's own
+ledger (2026-08-06) found does not exist**. Δ = ħc·ωc·π/10, so the number and
+its `420.38–420.48` bounds are void; the π/10 factor is separately retracted.
+The numbers are left in place and marked, not deleted.
+
+**What stands on this axis:** `wilson_reflection_positivity_of_continuous` —
+the first Osterwalder–Schrader axiom for the Wilson measure on a finite even
+periodic SU(2) lattice, machine-checked, with the gauge-group carrier upgraded
+to mathlib's `Matrix.specialUnitaryGroup (Fin 2) ℂ`. Not the continuum, not
+SU(3), not a mass gap. The Clay encoding's `satisfiesClayAxioms` still has
+three `Prop := True` conjuncts among fifteen.
+
+**Original status line:** Coq Contract Verified
 **Verification File:** `/home/xluxx/pablo_context/PF_Coq_Verification/theories/Contracts/YM.v`
 **Core Axioms:** 22
 **Equivalence Axioms:** 2
@@ -252,21 +266,24 @@ Axiom omega_critical_numerical_precision :
 
 The PF spectral approach derives a specific mass gap value:
 
-**Mass Gap:**
+**Mass Gap:** ⚠️ **WITHDRAWN 2026-12-10 -- omega_c = 2.13198462 does not exist (ch23 ledger, 2026-08-06), and pi/10 is separately retracted.**
 ```
-Delta = 420.43 MeV
+Delta = 420.43 MeV      <-- WITHDRAWN
 ```
 
-**Rigorous Bounds:**
+**Rigorous Bounds:** ⚠️ **Void with the value above.** A four-digit interval
+around a quantity that does not exist is not a precision claim.
 ```
-420.38 MeV < Delta < 420.48 MeV
+420.38 MeV < Delta < 420.48 MeV      <-- WITHDRAWN
 ```
 
 **Coq Formalization:**
 ```coq
 (* From YM.v *)
-Definition mass_gap_YM : R := 420.43.  (* MeV *)
+Definition mass_gap_YM : R := 420.43.  (* MeV -- WITHDRAWN 2026-12-10 *)
 
+(* WITHDRAWN 2026-12-10: this is an Axiom, not a theorem -- the bounds are
+   ASSUMED here, not derived, and the value they bound does not exist. *)
 Axiom mass_gap_numerical_value :
   420.38 < mass_gap_YM /\ mass_gap_YM < 420.48.
 
@@ -285,7 +302,10 @@ Proof. unfold mass_gap_YM. lra. Qed.
 | Meyer (2009) | Improved actions | 420 +/- 40 MeV |
 | Bali et al. (2013) | N_f = 2+1 QCD | 415 +/- 25 MeV |
 
-**Assessment:** The PF value Delta = 420.43 MeV lies well within the range of lattice QCD estimates (approximately 380-480 MeV), though precise comparison is complicated by:
+**Assessment:** ⚠️ **WITHDRAWN 2026-12-10.** The value is void, so agreement
+with lattice QCD is not evidence of anything -- a number built from a quantity
+that does not exist can land in a 100 MeV-wide window by arithmetic accident.
+Original text retained: The PF value Delta = 420.43 MeV lies well within the range of lattice QCD estimates (approximately 380-480 MeV), though precise comparison is complicated by:
 - Different quark mass regimes
 - Finite volume effects
 - Continuum extrapolation uncertainties
@@ -565,7 +585,7 @@ The Yang-Mills formalization rests on 22 core axioms:
 | omega_critical_is_zero | Resonance coefficient at omega_c = 0 |
 | omega_critical_is_first_zero | omega_c is first positive zero |
 | omega_critical_numerical_precision | Precision \|R(omega_c)\| < 10^{-8} for N > 10^6 |
-| mass_gap_numerical_value | 420.38 < Delta < 420.48 MeV |
+| mass_gap_numerical_value | ~~420.38 < Delta < 420.48 MeV~~ **WITHDRAWN 2026-12-10** |
 | string_tension_value | String tension approximately (440 MeV)^2 |
 
 **Physical Axioms:**
@@ -642,7 +662,10 @@ The connection between consciousness threshold and confinement suggests:
 
 ### 12.1 Key Results
 
-1. **Mass Gap Value:** Delta = 420.43 MeV (bounds: 420.38-420.48 MeV)
+1. **Mass Gap Value:** ~~Delta = 420.43 MeV (bounds: 420.38-420.48 MeV)~~
+   **WITHDRAWN 2026-12-10** -- omega_c does not exist; pi/10 retracted. What
+   stands instead: `wilson_reflection_positivity_of_continuous`, the first
+   Osterwalder-Schrader axiom on a finite even periodic SU(2) lattice.
 2. **Glueball Spectrum:** 0^{++} at 1710 MeV, 2^{++} at 2390 MeV
 3. **String Tension:** sigma approximately (440 MeV)^2
 4. **Fractal Resonance:** Critical behavior at alpha = 2

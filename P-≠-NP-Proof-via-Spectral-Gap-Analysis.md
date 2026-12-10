@@ -1,6 +1,37 @@
-**Status**: ✅ **PROVEN** - Formally verified in Lean 4 with zero unproven statements
+**Status**: ⚠️ **THE CLAY PROBLEM P vs NP IS OPEN.** This page previously read
+"✅ PROVEN — Formally verified in Lean 4 with zero unproven statements". That
+was wrong and is corrected below (2026-12-10). The page is kept because the
+spectral construction is real and worth reading; what changes is what it is
+claimed to establish.
 
-Complete walkthrough of the P ≠ NP resolution via spectral gap separation.
+**The honest one-paragraph status.** `PF/SpectralGap.lean` proves two arithmetic
+facts about closed-form constants: `spectral_gap_positive : spectral_gap > 0`
+(`:66`) and `P_neq_NP : spectral_gap ≠ 0` (`:77`), where
+`spectral_gap := π/10/√2 − π/10/(φ+1/4) ≈ 0.0539677287`, certified to 10⁻⁸ by
+`spectral_gap_value`. (The familiar **0.0891219046** is the corpus's *empirical
+IBM-hardware* gap, a different quantity whose disagreement with the closed form
+has its own analysis file.) **No operator,
+Hilbert space, Turing machine, language or complexity class occurs in that
+file**, and `Δ > 0 ⟹ P ≠ NP` is proved nowhere. The theorem that exists,
+`P_NEQ_NP` (`PF/P_NP_Complete_Proof.lean:340`), is **conditional on
+`PolylogEigenvalueConjecture`**, a named open conjecture and its single
+load-bearing hypothesis. The α-to-classes bridge is an *equivalence*
+(`alpha_realization_canonical_pair_iff_classes_distinct`), so what the route
+needs is equivalent to `ClassP ≠ ClassNP` — circular by the corpus's own
+theorem. `alpha_of_class` is `opaque` (`Operators.lean:178`). The legacy carrier
+satisfies `ClassP = {∅, univ}` (`InClassPRepair_2026_10_08.lean`), so "P ≠ NP"
+on it follows from a specification defect. The Coq mirror adds nothing: its
+Props are `:= True`, its headline is nine `exact I`, and the file self-declares
+"structural-shape parity ONLY, not a Clay discharge" — which is why "0
+incomplete proofs" is true and carries no information.
+
+**The honest carrier, in the same corpus**: `ClassP_Step` / `ClassNP_Step`
+(`InClassPRepair_2026_10_08.lean`) are built on real Turing machines with the
+time bound derived rather than a free field. There, `P ⊆ NP` is proved,
+non-vacuity is proved, and `PvsNP_Step` is **deliberately left open** — no
+theorem in that file bears on it.
+
+Complete walkthrough of the spectral gap construction follows.
 
 ---
 

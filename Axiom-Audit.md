@@ -144,7 +144,14 @@ where $y_k(x) = (x+k)/3$ and $\omega_k \in \{1, -i, -1\}$.
 | 1 | `spectral_bijection_implies_RH` | $\exists \Phi : \{\lambda_k\} \cong \{\rho_k\} \Rightarrow \mathrm{RH}$ | Forward |
 | 2 | `RH_implies_spectral_bijection` | $\mathrm{RH} \Rightarrow \exists \Phi : \{\lambda_k\} \cong \{\rho_k\}$ | Backward |
 
-**Theorem (proven)**: `spectral_bijection_iff_RH : RH_SpectralBijection <-> riemann_hypothesis`
+~~**Theorem (proven)**: `spectral_bijection_iff_RH : RH_SpectralBijection <-> riemann_hypothesis`~~
+
+> **Corrected 2026-12-10, two ways.** First, `spectral_bijection_iff_RH` has
+> **zero occurrences** in `PF_Lean4_Code` and zero in `PF_Coq_Code`. Second,
+> even where this shape does exist, it carries nothing: axioms 1 and 2 above
+> *are* the two directions, so the "theorem" is `split` applied to them — assume
+> both directions, obtain both directions. Chapter 20's scope line: *"No Lean
+> theorem in this corpus matches the Clay RH statement."*
 
 ---
 
@@ -160,10 +167,10 @@ where $y_k(x) = (x+k)/3$ and $\omega_k \in \{1, -i, -1\}$.
 | 4 | `standard_YM_action` | $S_{\mathrm{YM}}[A] = \frac{1}{4g^2} \int \mathrm{tr}(F_{\mu\nu} F^{\mu\nu}) d^4x$ | Structural |
 | 5 | `mass_gap_property` | $\exists \Delta > 0,\, \mathrm{Spec}(H) \subseteq \{0\} \cup [\Delta, \infty)$ | Structural |
 | 6 | `R_f_at_alpha_2` | Fractal resonance properties at $\alpha = 2$ | Structural |
-| 7 | `omega_critical_is_zero` | $\rho(\omega_c) = 0$ where $\omega_c = 2.13198462$ | Numerical |
-| 8 | `omega_critical_is_first_zero` | $\forall \omega \in (0, \omega_c),\, \rho(\omega) \neq 0$ | Numerical |
-| 9 | `omega_critical_numerical_precision` | $|\rho(\omega_c)| < 10^{-8}$ for $N > 10^6$ | Numerical |
-| 10 | `mass_gap_numerical_value` | $420.38 < \Delta_{\mathrm{YM}} < 420.48$ MeV | Numerical |
+| 7 | `omega_critical_is_zero` | $\rho(\omega_c) = 0$ where $\omega_c = 2.13198462$ | **WITHDRAWN 2026-12-10** — this $\omega_c$ does not exist (ch23 ledger, 2026-08-06) |
+| 8 | `omega_critical_is_first_zero` | $\forall \omega \in (0, \omega_c),\, \rho(\omega) \neq 0$ | **WITHDRAWN** with axiom 7 |
+| 9 | `omega_critical_numerical_precision` | $|\rho(\omega_c)| < 10^{-8}$ for $N > 10^6$ | **WITHDRAWN** with axiom 7 |
+| 10 | `mass_gap_numerical_value` | $420.38 < \Delta_{\mathrm{YM}} < 420.48$ MeV | **WITHDRAWN** — bounds on a value built from axiom 7 |
 | 11 | `fractal_YM_action` | Fractal-modulated Yang-Mills action | Structural |
 | 12 | `fractal_action_properties` | Properties of fractal YM action | Structural |
 | 13 | `NuclearSpace` | Nuclear space for measure theory | Structural |
@@ -180,6 +187,14 @@ where $y_k(x) = (x+k)/3$ and $\omega_k \in \{1, -i, -1\}$.
 **Mass Gap Formula**:
 $$\Delta = \hbar c \cdot \omega_c \cdot \frac{\pi}{10} = 197.3 \times 2.13198462 \times 0.314159 \approx 420.43 \text{ MeV}$$
 
+> **WITHDRAWN, 2026-12-10.** Axioms 7–10 above and this formula rest on
+> ωc = 2.13198462, and Chapter 23's own ledger (2026-08-06) established that
+> **this ωc does not exist** — so Δ ≈ 420.43 MeV is void, as are the bounds
+> `420.38 < Δ < 420.48` in axiom 10. The π/10 factor carries a separate
+> retraction. The rows are kept, marked, rather than deleted: they are the
+> record of a route that was tried and failed. Nothing downstream of them may
+> be cited as a Yang–Mills mass-gap result.
+
 ### 4.2 YM Equivalence Axioms (2)
 
 | # | Axiom Name | Statement | Direction |
@@ -187,7 +202,16 @@ $$\Delta = \hbar c \cdot \omega_c \cdot \frac{\pi}{10} = 197.3 \times 2.13198462
 | 1 | `mass_gap_implies_YM_solution` | Mass gap property $\Rightarrow$ YM millennium solution | Forward |
 | 2 | `YM_solution_implies_mass_gap` | YM millennium solution $\Rightarrow$ Mass gap property | Backward |
 
-**Theorem (proven)**: `mass_gap_iff_YM : YM_HasMassGap <-> YM_ProblemResolved`
+~~**Theorem (proven)**: `mass_gap_iff_YM : YM_HasMassGap <-> YM_ProblemResolved`~~
+
+> ⚠️ **Corrected 2026-12-10.** `mass_gap_iff_YM` has **zero occurrences** in `PF_Lean4_Code` and zero in `PF_Coq_Code`. And the shape carries nothing in any case: axioms 1 and 2 above *are* its two directions, so the "theorem" is `split` applied to them — assume both directions, obtain both directions. See the summary table in §7.
+>
+> On this axis specifically: the Clay-statement encoding's `satisfiesClayAxioms`
+> has fifteen conjuncts, **three of which are `Prop := True`** (the
+> Glimm–Jaffe, Streater–Wightman and Osterwalder–Schrader anchors). What *is*
+> proved is `wilson_reflection_positivity_of_continuous` — the first
+> Osterwalder–Schrader axiom on a finite even periodic SU(2) lattice. Not the
+> continuum, not SU(3), not a mass gap.
 
 ---
 
@@ -234,7 +258,9 @@ This is where discrete (rational points) meets continuous (transcendental).
 | 1 | `L_function_formula_implies_BSD` | L-function formula $\Rightarrow$ BSD conjecture | Forward |
 | 2 | `BSD_implies_L_function_formula` | BSD conjecture $\Rightarrow$ L-function formula | Backward |
 
-**Theorem (proven)**: `L_function_formula_iff_BSD : BSD_LFunctionFormula <-> BSD_Conjecture`
+~~**Theorem (proven)**: `L_function_formula_iff_BSD : BSD_LFunctionFormula <-> BSD_Conjecture`~~
+
+> ⚠️ **Corrected 2026-12-10.** `L_function_formula_iff_BSD` has **zero occurrences** in `PF_Lean4_Code` and zero in `PF_Coq_Code`. And the shape carries nothing in any case: axioms 1 and 2 above *are* its two directions, so the "theorem" is `split` applied to them — assume both directions, obtain both directions. See the summary table in §7.
 
 ---
 
@@ -298,12 +324,23 @@ The bidirectional structure is essential for scientific rigor:
 
 ### Summary Table
 
-| Problem | Forward Axiom | Backward Axiom | Theorem |
-|---------|--------------|----------------|---------|
-| P vs NP | `spectral_gap_implies_P_neq_NP` | `P_eq_NP_implies_zero_gap` | `spectral_gap_iff_P_neq_NP` |
-| RH | `spectral_bijection_implies_RH` | `RH_implies_spectral_bijection` | `spectral_bijection_iff_RH` |
-| Yang-Mills | `mass_gap_implies_YM_solution` | `YM_solution_implies_mass_gap` | `mass_gap_iff_YM` |
-| BSD | `L_function_formula_implies_BSD` | `BSD_implies_L_function_formula` | `L_function_formula_iff_BSD` |
+> **Corrected 2026-12-10 — read this table as a pattern, not as results.**
+> Every row works the same way: assume the forward implication as an axiom,
+> assume the backward implication as an axiom, then derive the `iff` by `split`.
+> **An equivalence assumed in both directions carries no information about
+> either side.** And three of the four named theorems do not exist: searched
+> across `PF_Lean4_Code` and `PF_Coq_Code`, `mass_gap_iff_YM`,
+> `L_function_formula_iff_BSD` and `spectral_bijection_iff_RH` have **zero
+> occurrences each**. Only `spectral_gap_iff_P_neq_NP` is present (4 Lean files,
+> 3 Coq) — and the P-vs-NP sector is separately **not faithful**: its legacy
+> carrier satisfies `ClassP = {∅, univ}` by a specification defect.
+
+| Problem | Forward Axiom | Backward Axiom | Theorem | Exists? |
+|---------|--------------|----------------|---------|---------|
+| P vs NP | `spectral_gap_implies_P_neq_NP` | `P_eq_NP_implies_zero_gap` | `spectral_gap_iff_P_neq_NP` | yes — and its carrier is unfaithful |
+| RH | `spectral_bijection_implies_RH` | `RH_implies_spectral_bijection` | `spectral_bijection_iff_RH` | **no — 0 occurrences** |
+| Yang-Mills | `mass_gap_implies_YM_solution` | `YM_solution_implies_mass_gap` | `mass_gap_iff_YM` | **no — 0 occurrences** |
+| BSD | `L_function_formula_implies_BSD` | `BSD_implies_L_function_formula` | `L_function_formula_iff_BSD` | **no — 0 occurrences** |
 
 ---
 
